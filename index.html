@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHOJI Borka & Bags</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#1a0a10;color:white;padding-bottom:90px}
+header{background:#6b0f2a;padding:16px 10px;text-align:center;position:relative}
+.logo{font-size:46px;font-weight:900;line-height:1}
+.logo span{font-size:19px;letter-spacing:5px;color:#ffd1dc;display:block}
+.tag{font-size:12px;opacity:.8;margin-top:4px}
+.gear{position:absolute;right:10px;top:10px;background:white;border:none;padding:9px;border-radius:50%;cursor:pointer;font-size:18px}
+.rail-wrap{padding:22px 12px 0}
+.rail{height:7px;background:#999;border-radius:10px;max-width:540px;margin:0 auto;position:relative}
+.rail:before,.rail:after{content:"";position:absolute;top:-20px;width:4px;height:22px;background:#999}
+.rail:before{left:25px}.rail:after{right:25px}
+.wardrobe{display:flex;justify-content:center;gap:6px;max-width:560px;margin:0 auto;height:330px;align-items:flex-start}
+.item{flex:1;transition:all .45s ease;cursor:pointer;position:relative;overflow:hidden;border-radius:0 0 16px 16px;background:#fff;height:300px}
+.item img{width:100%;height:100%;object-fit:cover}
+.item.active{flex:2.8;transform:scale(1.04);z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.item .nm{position:absolute;bottom:0;left:0;right:0;background:rgba(107,15,42,.92);padding:8px;font-size:13px;font-weight:bold}
+.item .pr{font-size:11px;color:#ffd1dc}
+.detail{background:white;color:#333;margin:14px;border-radius:20px;padding:14px;text-align:left;display:none}
+.detail.show{display:block}
+.detail img{width:100%;height:260px;object-fit:cover;border-radius:14px}
+.detail h2{color:#6b0f2a;margin:8px 0 3px}
+.cats{display:flex;gap:8px;overflow:auto;padding:12px;white-space:nowrap}
+.cats button{padding:9px 16px;border-radius:20px;border:1px solid #ff9eb5;background:#2a121c;color:white;cursor:pointer;font-weight:bold}
+.cats button.on{background:#fff;color:#6b0f2a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.card{background:white;color:#333;border-radius:15px;overflow:hidden;padding-bottom:10px}
+.card img{width:100%;height:200px;object-fit:cover}
+.card h3{font-size:14px;padding:7px 8px 2px}
+.card p{padding:0 8px;color:#6b0f2a;font-weight:bold;font-size:13px}
+.card select{width:calc(100% - 16px);margin:6px 8px;padding:8px;border-radius:8px;border:1px solid #ddd}
+.addBtn{background:#6b0f2a;color:white;border:none;padding:10px;width:calc(100% - 16px);margin:0 8px;border-radius:20px;cursor:pointer}
+.addBtn.added{background:#25D366}
+.cartBar{position:fixed;bottom:0;left:0;right:0;background:#6b0f2a;color:white;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;z-index:50}
+.cartBar button{background:#25D366;color:white;border:none;padding:11px 18px;border-radius:25px;font-weight:bold;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99;overflow:auto}
+.box{background:white;color:#333;margin:15px auto;padding:20px;border-radius:20px;max-width:470px;position:relative}
+.close{position:absolute;right:15px;top:8px;font-size:26px;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+label{font-size:13px;font-weight:bold;margin-top:10px;display:block}
+.cartItem{display:flex;gap:10px;background:#fff0f3;padding:8px;border-radius:10px;margin:6px 0;align-items:center}
+.cartItem img{width:55px;height:55px;object-fit:cover;border-radius:8px}
+.btnG{background:#25D366;color:white;border:none;padding:14px;width:100%;border-radius:30px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
+.btnM{background:#6b0f2a;color:white;border:none;padding:12px;width:100%;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px}
+.btnY{background:#ffc107;color:#333;border:none;padding:13px;width:100%;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:10px}
+.smallBtn{background:#eee;border:none;padding:6px 10px;border-radius:8px;cursor:pointer}
+.del{color:red;border:none;background:none;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+<button class="gear" onclick="openDash()">⚙️</button>
+<div class="logo" id="siteName">KHOJI<span>Borka & Bags</span></div>
+<div class="tag" id="siteTag">Grace in Every Fold</div>
+</header>
+
+<div class="rail-wrap"><div class="rail"></div></div>
+<div class="wardrobe" id="wardrobe"></div>
+<p style="font-size:12px;opacity:.6;text-align:center;margin:5px">👆 Borka te click koro - Boro hobe</p>
+<div class="detail" id="detail"></div>
+
+<div class="cats" id="catBar"></div>
+<div class="grid" id="grid"></div>
+<p id="emptyMsg" style="text-align:center;padding:20px;display:none">Ei category te product nai.</p>
+
+<div class="cartBar"><div>🛒 <b id="cartCount">0</b> ta selected</div><button onclick="openCart()">ORDER NOW →</button></div>
+
+<div class="modal" id="cartModal"><div class="box">
+<span class="close" onclick="closeAll()">×</span>
+<h2>Tomar Order</h2><div id="cartList"></div>
+<label>Apnar Nam *</label><input id="cName" placeholder="Nam">
+<label>Phone *</label><input id="cPhone" placeholder="017XXXXXXXX">
+<label>Full Address *</label><textarea id="cAddress" placeholder="Basa, Road, Thana, Zilla"></textarea>
+<label>Note</label><input id="cNote" placeholder="Kichu bolar thakle">
+<button class="btnG" onclick="sendWA()">Submit - WhatsApp e Pathan ✅</button>
+</div></div>
+
+<div class="modal" id="dashModal"><div class="box">
+<span class="close" onclick="closeAll()">×</span>
+<h2>⚙️ Dashboard</h2>
+<label>Page Nam (Boro)</label><input id="dName">
+<label>2nd Line</label><input id="dName2">
+<label>Tagline</label><input id="dTag">
+<label>WhatsApp Number</label><input id="dWA">
+<hr style="margin:15px 0">
+<h3>📂 Category Add / Delete</h3>
+<input id="newCat" placeholder="Notun Category - jemon Hijab">
+<button class="btnM" onclick="addCat()">+ Category Add</button>
+<div id="catList"></div>
+<hr style="margin:15px 0">
+<h3>➕ Product Add - Gallery Theke Pic</h3>
+<label>Pic - Gallery</label><input type="file" accept="image/*" id="newImg">
+<label>Nam</label><input id="newName" placeholder="Butterfly Borka">
+<label>Dam</label><input id="newPrice" placeholder="1890 Tk">
+<label>Category</label><select id="newCatSel"></select>
+<label>Size</label><input id="newSize" value="52,54,56,Free Size">
+<button class="btnM" onclick="addProduct()">+ Product Add</button>
+<hr style="margin:15px 0">
+<h3>🗑️ Product Delete</h3><div id="prodList"></div>
+<button class="btnG" onclick="saveAll()">SAVE ALL ✅</button>
+<button class="btnY" onclick="exportCode()">📋 COPY NEW CODE - GitHub e Dewar Jonno</button>
+<button class="btnY" onclick="downloadFile()">⬇️ DOWNLOAD NEW FILE</button>
+<p style="font-size:12px;margin-top:8px;color:#666">Product add korar por ei button e click kore GitHub e update korlei sobai dekhbe.</p>
+</div></div>
+
+<script>
+// == DEFAULT_DATA_START ==
+const DEFAULT_DATA = {"name":"KHOJI","name2":"Borka & Bags","tag":"Grace in Every Fold","wa":"01700000000","cats":["Sob","Borka","Bag","Pant"],"products":[{"name":"Butterfly Maroon Borka","price":"1890 Tk","cat":"Borka","size":"52,54,56","img":"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"},{"name":"Black Classic Borka","price":"1590 Tk","cat":"Borka","size":"52,54,56","img":"https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600"},{"name":"Navy Blue Borka","price":"1750 Tk","cat":"Borka","size":"52,54,56","img":"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"},{"name":"Stylish Hand Bag","price":"1290 Tk","cat":"Bag","size":"Free Size","img":"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"},{"name":"Comfort Pant","price":"990 Tk","cat":"Pant","size":"28,30,32,34","img":"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"}]};
+// == DEFAULT_DATA_END ==
+let data = JSON.parse(localStorage.getItem('khojiFinal')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+let curCat="Sob",cart=[],tempImg="";
+document.getElementById('newImg').addEventListener('change',e=>{let r=new FileReader();r.onload=x=>tempImg=x.target.result;r.readAsDataURL(e.target.files[0]);});
+function save(){localStorage.setItem('khojiFinal',JSON.stringify(data));}
+function render(){
+document.getElementById('siteName').innerHTML=data.name+"<span>"+data.name2+"</span>";
+document.getElementById('siteTag').innerText=data.tag;
+let w=document.getElementById('wardrobe');w.innerHTML="";
+data.products.slice(0,5).forEach((p,i)=>{w.innerHTML+=`<div class="item" onclick="selectWard(${i},this)"><img src="${p.img}"><div class="nm">${p.name}<div class="pr">${p.price}</div></div></div>`});
+let cb=document.getElementById('catBar');cb.innerHTML="";
+data.cats.forEach(c=>{cb.innerHTML+=`<button class="${c==curCat?'on':''}" onclick="setCat('${c}')">${c}</button>`});
+let g=document.getElementById('grid');g.innerHTML="";
+let list=data.products.filter(p=>curCat=="Sob"||p.cat==curCat);
+document.getElementById('emptyMsg').style.display=list.length?"none":"block";
+list.forEach(p=>{let ri=data.products.indexOf(p);let sizes=p.size.split(',').map(s=>`<option>${s.trim()}</option>`).join('');let inC=cart.find(c=>c.idx==ri);g.innerHTML+=`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>${p.price} • ${p.cat}</p><select id="sz${ri}">${sizes}</select><button class="addBtn ${inC?'added':''}" onclick="toggleCart(${ri})">${inC?'✅ Selected':'🛒 Select Koro'}</button></div>`});
+document.getElementById('cartCount').innerText=cart.length;
+}
+function setCat(c){curCat=c;render();}
+function selectWard(i,el){document.querySelectorAll('.item').forEach(x=>x.classList.remove('active'));el.classList.add('active');let p=data.products[i];let d=document.getElementById('detail');d.classList.add('show');d.innerHTML=`<img src="${p.img}"><h2>${p.name}</h2><p>${p.cat} • Premium Fabric</p><h3 style="color:#6b0f2a">${p.price}</h3><button class="btnG" style="background:#6b0f2a" onclick="toggleCart(${i});openCart()">🛍️ SHOP NOW - Order Koro</button>`;d.scrollIntoView({behavior:'smooth'});}
+function toggleCart(idx){let ex=cart.findIndex(c=>c.idx==idx);if(ex>=0)cart.splice(ex,1);else{let el=document.getElementById('sz'+idx);let sz=el?el.value:data.products[idx].size.split(',')[0];cart.push({idx,size:sz,qty:1});}render();}
+function openCart(){if(!cart.length){alert("Age product select koro");return;}let html="";cart.forEach((c,i)=>{let p=data.products[c.idx];html+=`<div class="cartItem"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br><small>${p.price} | Size: ${c.size}</small><br><button class="smallBtn" onclick="chgQty(${i},-1)">-</button> <b>${c.qty}</b> <button class="smallBtn" onclick="chgQty(${i},1)">+</button></div><button class="del" onclick="remCart(${i})">✕</button></div>`});document.getElementById('cartList').innerHTML=html;document.getElementById('cartModal').style.display='block';}
+function chgQty(i,d){cart[i].qty=Math.max(1,cart[i].qty+d);openCart();}
+function remCart(i){cart.splice(i,1);render();if(cart.length)openCart();else closeAll();}
+function closeAll(){document.getElementById('cartModal').style.display='none';document.getElementById('dashModal').style.display='none';}
+function sendWA(){let n=document.getElementById('cName').value,ph=document.getElementById('cPhone').value,ad=document.getElementById('cAddress').value,note=document.getElementById('cNote').value;if(!n||!ph||!ad){alert("Nam, Phone, Address dao");return;}let txt=`Assalamualaikum KHOJI! 🛍️ NEW ORDER:%0A%0A`;cart.forEach((c,i)=>{let p=data.products[c.idx];txt+=`${i+1}. ${p.name}%0A   Category: ${p.cat}%0A   Price: ${p.price}%0A   Size: ${c.size}%0A   Quantity: ${c.qty}%0A   Pic: ${p.name}%0A%0A`;});txt+=`Name: ${n}%0APhone: ${ph}%0AAddress: ${ad}%0ANote: ${note}`;let num="88"+data.wa.replace(/[^0-9]/g,'');window.open(`https://wa.me/${num}?text=${txt}`,'_blank');}
+function openDash(){document.getElementById('dashModal').style.display='block';document.getElementById('dName').value=data.name;document.getElementById('dName2').value=data.name2;document.getElementById('dTag').value=data.tag;document.getElementById('dWA').value=data.wa;let cl=document.getElementById('catList');cl.innerHTML="";data.cats.forEach((c,i)=>{if(c=="Sob")return;cl.innerHTML+=`<div style="display:flex;justify-content:space-between;padding:7px;background:#f5f5f5;margin:4px 0;border-radius:8px"><span>${c}</span><button class="del" onclick="delCat(${i})">Delete</button></div>`});let sel=document.getElementById('newCatSel');sel.innerHTML=data.cats.filter(c=>c!="Sob").map(c=>`<option>${c}</option>`).join('');let pl=document.getElementById('prodList');pl.innerHTML="";data.products.forEach((p,i)=>{pl.innerHTML+=`<div style="display:flex;justify-content:space-between;padding:7px;background:#f5f5f5;margin:4px 0;border-radius:8px"><span>${p.name} (${p.cat})</span><button class="del" onclick="delProd(${i})">Delete</button></div>`});}
+function addCat(){let v=document.getElementById('newCat').value.trim();if(!v)return alert("Category nam dao");if(!data.cats.includes(v))data.cats.push(v);save();openDash();render();}
+function delCat(i){if(confirm("Delete korba?")){data.cats.splice(i,1);save();openDash();render();}}
+function addProduct(){let nm=document.getElementById('newName').value,pr=document.getElementById('newPrice').value,ct=document.getElementById('newCatSel').value,sz=document.getElementById('newSize').value;if(!nm||!pr){alert("Nam ar Dam dao");return;}if(!tempImg)tempImg="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600";data.products.push({name:nm,price:pr,cat:ct,size:sz,img:tempImg});tempImg="";save();render();openDash();alert("Add hoye gese ✅ Ekhon COPY NEW CODE e click koro");}
+function delProd(i){if(confirm("Delete korba?")){data.products.splice(i,1);save();render();openDash();}}
+function saveAll(){data.name=document.getElementById('dName').value;data.name2=document.getElementById('dName2').value;data.tag=document.getElementById('dTag').value;data.wa=document.getElementById('dWA').value;save();render();closeAll();alert("Save hoye gese ✅ Ekhon Dashboard e giye COPY NEW CODE koro");}
+function buildNewHTML(){
+let html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+let newDataStr=JSON.stringify(data);
+html=html.replace(/const DEFAULT_DATA = \{.*?\};/, 'const DEFAULT_DATA = '+newDataStr+';');
+return html;
+}
+function exportCode(){
+let html=buildNewHTML();
+navigator.clipboard.writeText(html).then(()=>{alert("NEW CODE COPY hoye gese ✅ Ekhon GitHub e giye paste kore dao");}).catch(()=>{alert("Copy hoy nai, DOWNLOAD button e click koro");});
+}
+function downloadFile(){
+let html=buildNewHTML();
+let blob=new Blob([html],{type:'text/html'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();
+alert("File Download hoye gese ✅ Ekhon GitHub e upload dao");
+}
+render();
+</script>
+</body>
+</html>
