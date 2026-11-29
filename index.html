@@ -1,39 +1,39 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>KHOJI - Premium Modest Fashion</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
-body{background:#fffaf7}
-header{position:sticky;top:0;z-index:99;background:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06);overflow:hidden}
-.logo{font-size:34px;font-weight:900;letter-spacing:2px;line-height:1;white-space:nowrap;flex-shrink:0;background:linear-gradient(135deg,#c2185b 20%,#ff6e9a 50%,#673ab7 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-shadow:0 2px 12px rgba(194,24,91,.15)}
-.logo small{display:block;font-size:9px;letter-spacing:5px;color:#999;-webkit-text-fill-color:#999;font-weight:700;margin-top:2px}
-.waBtn{background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;flex-shrink:0}
-.hero{text-align:center;padding:20px 12px}.hero h1{font-size:27px;line-height:1.35}.hero h1 span{color:#c2185b}.hero p{color:#888;font-size:13px;margin-top:6px}
-.secTitle{padding:6px 16px;font-size:17px;font-weight:800}
-.railWrap{background:linear-gradient(#fff,#fff0f3);margin:10px;border-radius:20px;padding:8px 8px 2px;box-shadow:0 10px 30px rgba(0,0,0,.07);overflow:hidden}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#fffaf7;max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 30px rgba(0,0,0,.08)}
+header{position:sticky;top:0;z-index:99;background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06);overflow:hidden}
+.logo{font-size:36px;font-weight:900;letter-spacing:2px;line-height:1;white-space:nowrap;flex-shrink:0;background:linear-gradient(135deg,#c2185b 20%,#ff6e9a 50%,#673ab7 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo small{display:block;font-size:9px;letter-spacing:4px;color:#999;-webkit-text-fill-color:#999;font-weight:700;margin-top:2px}
+.waBtn{background:#25D366;color:#fff;padding:10px 16px;border-radius:22px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;flex-shrink:0}
+.hero{text-align:center;padding:22px 14px 14px}.hero h1{font-size:30px;line-height:1.35}.hero h1 span{color:#c2185b}.hero p{color:#888;font-size:14px;margin-top:8px;line-height:1.5}
+.secTitle{padding:10px 16px;font-size:19px;font-weight:800}
+.railWrap{background:linear-gradient(#fff,#fff0f3);margin:10px;border-radius:20px;padding:8px 8px 4px;box-shadow:0 10px 30px rgba(0,0,0,.07);overflow:hidden}
 .rod{height:8px;background:#222;border-radius:10px;margin:22px 8px 0;position:relative}.rod:before,.rod:after{content:"";position:absolute;width:8px;height:28px;background:#222;top:-22px}.rod:before{left:10px}.rod:after{right:10px}
-.rail{display:flex;gap:10px;overflow-x:auto;padding:10px 4px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
-.catItem,.item{flex:0 0 140px;text-align:center;cursor:pointer;transform-origin:top center;animation:sway 3.2s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
-.catItem:hover,.item:hover{animation:swing .6s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-.hanger{width:34px;height:18px;border:2.5px solid #999;border-bottom:none;border-radius:20px 20px 0 0;margin:0 auto}.hanger i{display:block;width:2px;height:8px;background:#999;margin:-8px auto 0}
-.catBox{height:120px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;box-shadow:0 8px 18px rgba(0,0,0,.15);font-size:14px}.catBox span{font-size:30px}
-.cloth{width:100%;height:200px;border-radius:12px 12px 16px 16px;box-shadow:0 8px 18px rgba(0,0,0,.15);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#fff;font-size:11px;font-weight:700}
-.cloth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cloth span{position:relative;z-index:2;background:rgba(0,0,0,.5);padding:3px 8px;border-radius:20px}
-.item p{font-size:12px;margin-top:8px;font-weight:700;line-height:1.4}.item small{color:#c2185b;font-weight:800}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:12px 6px;scrollbar-width:none;scroll-snap-type:x mandatory}.rail::-webkit-scrollbar{display:none}
+.catItem,.item{flex:0 0 168px;text-align:center;cursor:pointer;transform-origin:top center;animation:sway 3.2s ease-in-out infinite;scroll-snap-align:start}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.catItem:hover,.item:hover{animation:swing .6s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.hanger{width:36px;height:18px;border:2.5px solid #999;border-bottom:none;border-radius:20px 20px 0 0;margin:0 auto}.hanger i{display:block;width:2px;height:8px;background:#999;margin:-8px auto 0}
+.catBox{height:135px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;box-shadow:0 8px 18px rgba(0,0,0,.15);font-size:16px}.catBox span{font-size:34px}
+.cloth{width:100%;height:235px;border-radius:14px 14px 16px 16px;box-shadow:0 8px 18px rgba(0,0,0,.15);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;color:#fff;font-size:12px;font-weight:700}
+.cloth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cloth span{position:relative;z-index:2;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:20px}
+.item p{font-size:14px;margin-top:10px;font-weight:700;line-height:1.45}.item small{color:#c2185b;font-weight:800;font-size:15px}
 .catActive{outline:3px solid #c2185b;outline-offset:2px}
 #detail{display:none;background:#fff;margin:12px;border-radius:20px;padding:16px;box-shadow:0 12px 35px rgba(0,0,0,.12)}
 #detail>img{width:100%;height:auto;max-height:520px;object-fit:contain;background:#f9f5f7;border-radius:16px;display:block}
-.price{color:#c2185b;font-size:22px;font-weight:900}.price s{color:#999;font-size:15px}
-.label{font-size:13px;color:#777;margin:12px 0 6px;font-weight:700}
-.colorBtn{padding:9px 14px;border:2px solid #ddd;border-radius:20px;background:#fff;font-weight:700;margin:0 6px 6px 0}.colorBtn.sel{border-color:#c2185b;background:#fff0f3;color:#c2185b}
-.sizes{display:flex;gap:8px;flex-wrap:wrap}.size{padding:9px 14px;border:1px solid #ddd;border-radius:10px;background:#fff;font-weight:700}.size.sel{background:#111;color:#fff}
-.qty{display:flex;align-items:center;gap:14px;margin:14px 0}.qty button{width:38px;height:38px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:22px}
-.btn{width:100%;background:#c2185b;color:#fff;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:800;margin-top:6px}.btn2{background:#111}.btn3{background:#fff;color:#c2185b;border:2px dashed #c2185b}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0;background:#fff}
-.grid{padding:12px;display:grid;gap:14px}.card{background:#fff;padding:14px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.price{color:#c2185b;font-size:24px;font-weight:900}.price s{color:#999;font-size:16px}
+.label{font-size:14px;color:#777;margin:14px 0 8px;font-weight:700}
+.colorBtn{padding:11px 16px;border:2px solid #ddd;border-radius:22px;background:#fff;font-weight:700;margin:0 6px 8px 0;font-size:14px}.colorBtn.sel{border-color:#c2185b;background:#fff0f3;color:#c2185b}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}.size{padding:11px 16px;border:1px solid #ddd;border-radius:12px;background:#fff;font-weight:700;font-size:14px}.size.sel{background:#111;color:#fff}
+.qty{display:flex;align-items:center;gap:16px;margin:16px 0}.qty button{width:42px;height:42px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:24px}
+.btn{width:100%;background:#c2185b;color:#fff;border:none;padding:16px;border-radius:14px;font-size:17px;font-weight:800;margin-top:8px}.btn2{background:#111}.btn3{background:#fff;color:#c2185b;border:2px dashed #c2185b}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:6px 0;background:#fff;font-size:15px}
+.grid{padding:12px;display:grid;gap:14px}.card{background:#fff;padding:16px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
 .adminLink{text-align:center;color:#aaa;font-size:13px;padding:18px}
 #adminPage,#loginBox,#orderModal,#exportBox{display:none}
 #adminPage{padding:14px}
@@ -43,23 +43,35 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 .preview{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.preview img{width:60px;height:60px;object-fit:cover;border-radius:10px;border:2px solid #c2185b}
 .thumb{width:70px;height:70px;object-fit:cover;border-radius:10px}
 #orderModal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;overflow:auto}
-.modalIn{background:#fff;margin:20px auto;max-width:420px;padding:20px;border-radius:20px}
-.totalBox{background:#fff0f3;padding:12px;border-radius:12px;margin:10px 0;line-height:1.9;font-size:14px}
-.filterBtn{padding:7px 13px;border:1px solid #ddd;border-radius:20px;background:#fff;margin-right:6px}.filterBtn.sel{background:#c2185b;color:#fff;border-color:#c2185b}
+.modalIn{background:#fff;margin:12px auto;max-width:440px;padding:20px;border-radius:20px}
+.totalBox{background:#fff0f3;padding:14px;border-radius:12px;margin:10px 0;line-height:1.9;font-size:15px}
+.filterBtn{padding:8px 14px;border:1px solid #ddd;border-radius:20px;background:#fff;margin-right:6px;font-size:13px}.filterBtn.sel{background:#c2185b;color:#fff;border-color:#c2185b}
 .badge{padding:3px 9px;border-radius:20px;font-size:12px;font-weight:800}.bPending{background:#fff3cd;color:#856404}.bCourier{background:#d4edda;color:#155724}.bDone{background:#cce5ff;color:#004085}
-.toggleOn{background:#2e7d32;color:#fff;border:none;padding:5px 10px;border-radius:8px;font-weight:700}.toggleOff{background:#999;color:#fff;border:none;padding:5px 10px;border-radius:8px;font-weight:700}
+.toggleOn{background:#2e7d32;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:700}.toggleOff{background:#999;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:700}
+/* MOBILE ER JONNO EXTRA SUNDOR */
+@media(max-width:480px){
+  body{box-shadow:none}
+  .hero h1{font-size:28px}
+  .catItem{flex:0 0 132px}.catBox{height:125px;font-size:15px}
+  .item{flex:0 0 158px}.cloth{height:225px}
+  #detail{margin:10px;padding:14px}
+  .modalIn{margin:8px;padding:18px}
+}
+@media(min-width:481px){
+  .catItem,.item{flex:0 0 175px}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">KHOJI.<small>PREMIUM MODEST FASHION</small></div><div style="display:flex;gap:8px;align-items:center"><span>🛍️ <b id="cart">0</b></span><a id="waTop" class="waBtn" href="#" target="_blank">WhatsApp</a></div></header>
+<header><div class="logo">KHOJI.<small>PREMIUM MODEST FASHION</small></div><div style="display:flex;gap:8px;align-items:center"><span style="font-size:18px">🛍️ <b id="cart">0</b></span><a id="waTop" class="waBtn" href="#" target="_blank">WhatsApp</a></div></header>
 <div id="shop">
 <div class="hero"><h1>আমাদের <span>ওয়ারড্রোব</span> থেকে<br>আপনার পছন্দেরটি বেছে নিন</h1><p>ক্যাটাগরিতে টাচ করুন • জামায় টাচ করলে দুলবে • ক্লিক করলে ডিটেইলস দেখুন</p></div>
 <div class="secTitle">📂 ক্যাটাগরি</div>
-<div class="railWrap"><div class="rod"></div><div class="rail" id="catRail"></div><p style="text-align:center;font-size:12px;color:#888;padding:4px">👆 ক্যাটাগরিতে ক্লিক করুন</p></div>
+<div class="railWrap"><div class="rod"></div><div class="rail" id="catRail"></div><p style="text-align:center;font-size:13px;color:#888;padding:4px">👆 ক্যাটাগরিতে ক্লিক করুন</p></div>
 <div class="secTitle" id="prodTitle">✨ সব প্রোডাক্ট</div>
-<div class="railWrap"><div class="rod"></div><div class="rail" id="rail"></div><p style="text-align:center;font-size:12px;color:#888;padding:4px">👆 যেকোনো ড্রেসে ক্লিক করুন</p></div>
+<div class="railWrap"><div class="rod"></div><div class="rail" id="rail"></div><p style="text-align:center;font-size:13px;color:#888;padding:4px">👆 যেকোনো ড্রেসে ক্লিক করুন</p></div>
 <div id="detail"></div>
-<div class="grid"><div class="card"><h3>⭐ কেন KHOJI?</h3><p style="font-size:14px;line-height:1.9;margin-top:6px">✔ প্রিমিয়াম ফেব্রিক্স ও পারফেক্ট ফিটিং<br>✔ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি<br>✔ সাইজ না মিললে সহজ এক্সচেঞ্জ সুবিধা<br>✔ WhatsApp এ সরাসরি যোগাযোগ</p><a id="waMid" class="btn" style="display:block;text-align:center;text-decoration:none;background:#25D366" href="#" target="_blank">💬 WhatsApp এ যোগাযোগ করুন</a></div></div>
+<div class="grid"><div class="card"><h3 style="font-size:18px">⭐ কেন KHOJI?</h3><p style="font-size:15px;line-height:1.9;margin-top:6px">✔ প্রিমিয়াম ফেব্রিক্স ও পারফেক্ট ফিটিং<br>✔ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি<br>✔ সাইজ না মিললে সহজ এক্সচেঞ্জ সুবিধা<br>✔ WhatsApp এ সরাসরি যোগাযোগ</p><a id="waMid" class="btn" style="display:block;text-align:center;text-decoration:none;background:#25D366" href="#" target="_blank">💬 WhatsApp এ যোগাযোগ করুন</a></div></div>
 <p class="adminLink" onclick="showLogin()">Admin Login</p>
 </div>
 <div id="loginBox"><div style="max-width:360px;margin:50px auto;background:#fff;padding:24px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1)"><h2>🔒 অ্যাডমিন প্যানেল</h2><input type="password" id="pass" placeholder="পাসওয়ার্ড দিন"><button class="btn" onclick="checkPass()">প্রবেশ করুন</button><p onclick="back()" style="margin-top:12px;color:#c2185b">← দোকানে ফিরে যান</p></div></div>
@@ -104,11 +116,11 @@ function saveAll(){localStorage.setItem('khoji_settings',JSON.stringify(settings
 function waLink(){return 'https://wa.me/'+settings.wa+'?text='+encodeURIComponent('আসসালামু আলাইকুম KHOJI! আমি অর্ডার করতে চাই।');}
 function refreshWA(){document.getElementById('waTop').href=waLink();document.getElementById('waMid').href=waLink();}
 function renderCats(){ document.getElementById('catRail').innerHTML=`<div class="catItem ${selCat=='all'?'catActive':''}" onclick="selCat='all';renderAll()"><div class="hanger"><i></i></div><div class="catBox" style="background:linear-gradient(135deg,#c2185b,#ff6e9a)"><span>✨</span>সবগুলো</div><p>সব প্রোডাক্ট</p></div>`+cats.map((c,i)=>`<div class="catItem ${selCat==c.name?'catActive':''}" onclick="selCat='${c.name}';renderAll()"><div class="hanger"><i></i></div><div class="catBox" style="background:linear-gradient(135deg,#${['c2185b','673ab7','009688','ff5722','607d8b'][i%5]},#ff8a80)"><span>${c.emoji}</span>${c.name}</div><p>${c.name}</p></div>`).join(''); document.getElementById('catList').innerHTML=cats.map((c,i)=>`<div style="display:flex;justify-content:space-between;background:#fff8f5;padding:8px;border-radius:10px;margin:5px 0"><span>${c.emoji} ${c.name}</span><button onclick="delCat(${i})" style="background:red;color:#fff;border:none;padding:5px 10px;border-radius:8px">মুছুন</button></div>`).join(''); document.getElementById('pCat').innerHTML=cats.map(c=>`<option>${c.name}</option>`).join(''); }
-function renderProducts(){ let list=products.map((p,idx)=>({...p,_i:idx})).filter(p=>p.active!==false && (selCat=='all'||p.cat==selCat)); document.getElementById('prodTitle').innerText=selCat=='all'?'✨ সব প্রোডাক্ট':'✨ '+selCat+' - '+list.length+' টি প্রোডাক্ট'; document.getElementById('rail').innerHTML=list.length?list.map(p=>`<div class="item" onclick="openProduct(${p._i})"><div class="hanger"><i></i></div><div class="cloth"><img src="${p.colours[0].imgs[0]}"><span>${p.cat}</span></div><p>${p.name}<br><small>৳${p.price}</small> <span style="color:#999;font-size:11px"><s>৳${p.old}</s></span></p></div>`).join(''):'<p style="padding:20px;text-align:center">এই ক্যাটাগরিতে এখনো কোনো Active প্রোডাক্ট নেই।</p>'; document.getElementById('prodList').innerHTML=products.map((p,i)=>`<div style="background:#fff8f5;padding:10px;border-radius:10px;margin:6px 0"><div style="display:flex;justify-content:space-between;align-items:center"><b>${p.name}</b><span style="font-size:12px">${p.active!==false?'🟢 Active':'🔴 Inactive'}</span></div><div style="font-size:12px;color:#777">${p.cat} | ৳${p.price}</div><div style="display:flex;gap:6px;margin-top:8px"><button onclick="toggleActive(${i})" class="${p.active!==false?'toggleOn':'toggleOff'}">${p.active!==false?'✅ Active - Inactive করুন':'⏸️ Inactive - Active করুন'}</button><button onclick="delProd(${i})" style="background:red;color:#fff;border:none;padding:5px 10px;border-radius:8px">🗑️ Delete</button></div></div>`).join(''); }
+function renderProducts(){ let list=products.map((p,idx)=>({...p,_i:idx})).filter(p=>p.active!==false && (selCat=='all'||p.cat==selCat)); document.getElementById('prodTitle').innerText=selCat=='all'?'✨ সব প্রোডাক্ট':'✨ '+selCat+' - '+list.length+' টি প্রোডাক্ট'; document.getElementById('rail').innerHTML=list.length?list.map(p=>`<div class="item" onclick="openProduct(${p._i})"><div class="hanger"><i></i></div><div class="cloth"><img src="${p.colours[0].imgs[0]}"><span>${p.cat}</span></div><p>${p.name}<br><small>৳${p.price}</small> <span style="color:#999;font-size:12px"><s>৳${p.old}</s></span></p></div>`).join(''):'<p style="padding:20px;text-align:center">এই ক্যাটাগরিতে এখনো কোনো Active প্রোডাক্ট নেই।</p>'; document.getElementById('prodList').innerHTML=products.map((p,i)=>`<div style="background:#fff8f5;padding:10px;border-radius:10px;margin:6px 0"><div style="display:flex;justify-content:space-between;align-items:center"><b>${p.name}</b><span style="font-size:12px">${p.active!==false?'🟢 Active':'🔴 Inactive'}</span></div><div style="font-size:12px;color:#777">${p.cat} | ৳${p.price}</div><div style="display:flex;gap:6px;margin-top:8px"><button onclick="toggleActive(${i})" class="${p.active!==false?'toggleOn':'toggleOff'}">${p.active!==false?'✅ Active - Inactive করুন':'⏸️ Inactive - Active করুন'}</button><button onclick="delProd(${i})" style="background:red;color:#fff;border:none;padding:5px 10px;border-radius:8px">🗑️ Delete</button></div></div>`).join(''); }
 function renderAll(){renderCats();renderProducts();refreshWA();}
 function toggleActive(i){ products[i].active = products[i].active===false ? true : false; saveAll(); renderAll(); }
 function openProduct(i){ if(products[i].active===false) return; sel={cIdx:0,size:products[i].sizes[0],qty:1,idx:i,imgIdx:0}; renderDetail(); document.getElementById('detail').scrollIntoView({behavior:'smooth'});}
-function renderDetail(){ let p=products[sel.idx]; let col=p.colours[sel.cIdx]; let main=col.imgs[sel.imgIdx]||col.imgs[0]; document.getElementById('detail').style.display='block'; document.getElementById('detail').innerHTML=`<img src="${main}"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${col.imgs.map((im,j)=>`<img src="${im}" onclick="sel.imgIdx=${j};renderDetail()" style="width:60px;height:60px;object-fit:cover;border-radius:10px;border:${j==sel.imgIdx?'3px solid #c2185b':'1px solid #ddd'}">`).join('')}</div><h2 style="margin-top:10px">${p.name}</h2><p style="color:#888;font-size:13px">ক্যাটাগরি: ${p.cat} | প্রিমিয়াম ফেব্রিক্স</p><div class="price">৳${p.price} <s>৳${p.old}</s> <span style="background:#e8f5e9;color:#2e7d32;padding:3px 8px;border-radius:20px;font-size:12px">-${Math.round((1-p.price/p.old)*100)}%</span></div><div class="label">🎨 Colour নির্বাচন করুন - <b>${col.name}</b> সিলেক্ট করা আছে</div><div>${p.colours.map((c,j)=>`<button class="colorBtn ${j==sel.cIdx?'sel':''}" onclick="sel.cIdx=${j};sel.imgIdx=0;renderDetail()"><span style="display:inline-block;width:14px;height:14px;background:${c.hex};border-radius:50%;vertical-align:middle;margin-right:6px"></span>${c.name}</button>`).join('')}</div><div class="label">📏 সাইজ নির্বাচন করুন</div><div class="sizes">${p.sizes.map(s=>`<button class="size ${s==sel.size?'sel':''}" onclick="sel.size='${s}';renderDetail()">${s}</button>`).join('')}</div><div class="qty"><button onclick="sel.qty=Math.max(1,sel.qty-1);renderDetail()">-</button><b>${sel.qty}</b><button onclick="sel.qty++;renderDetail()">+</button><span>পরিমাণ</span></div><button class="btn" onclick="addCart()">🛒 কার্টে যোগ করুন</button><button class="btn btn2" onclick="openOrder()">🧾 অর্ডার করুন</button><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#25D366" href="https://wa.me/${settings.wa}?text=${encodeURIComponent('আমি এই প্রোডাক্টটি নিতে চাই: '+p.name+' | Colour: '+col.name+' | Size: '+sel.size)}" target="_blank">💬 WhatsApp এ অর্ডার করুন</a>`; }
+function renderDetail(){ let p=products[sel.idx]; let col=p.colours[sel.cIdx]; let main=col.imgs[sel.imgIdx]||col.imgs[0]; document.getElementById('detail').style.display='block'; document.getElementById('detail').innerHTML=`<img src="${main}"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${col.imgs.map((im,j)=>`<img src="${im}" onclick="sel.imgIdx=${j};renderDetail()" style="width:64px;height:64px;object-fit:cover;border-radius:10px;border:${j==sel.imgIdx?'3px solid #c2185b':'1px solid #ddd'}">`).join('')}</div><h2 style="margin-top:10px;font-size:22px">${p.name}</h2><p style="color:#888;font-size:13px">ক্যাটাগরি: ${p.cat} | প্রিমিয়াম ফেব্রিক্স</p><div class="price">৳${p.price} <s>৳${p.old}</s> <span style="background:#e8f5e9;color:#2e7d32;padding:3px 8px;border-radius:20px;font-size:12px">-${Math.round((1-p.price/p.old)*100)}%</span></div><div class="label">🎨 Colour নির্বাচন করুন - <b>${col.name}</b> সিলেক্ট করা আছে</div><div>${p.colours.map((c,j)=>`<button class="colorBtn ${j==sel.cIdx?'sel':''}" onclick="sel.cIdx=${j};sel.imgIdx=0;renderDetail()"><span style="display:inline-block;width:14px;height:14px;background:${c.hex};border-radius:50%;vertical-align:middle;margin-right:6px"></span>${c.name}</button>`).join('')}</div><div class="label">📏 সাইজ নির্বাচন করুন</div><div class="sizes">${p.sizes.map(s=>`<button class="size ${s==sel.size?'sel':''}" onclick="sel.size='${s}';renderDetail()">${s}</button>`).join('')}</div><div class="qty"><button onclick="sel.qty=Math.max(1,sel.qty-1);renderDetail()">-</button><b style="font-size:18px">${sel.qty}</b><button onclick="sel.qty++;renderDetail()">+</button><span>পরিমাণ</span></div><button class="btn" onclick="addCart()">🛒 কার্টে যোগ করুন</button><button class="btn btn2" onclick="openOrder()">🧾 অর্ডার করুন</button><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#25D366" href="https://wa.me/${settings.wa}?text=${encodeURIComponent('আমি এই প্রোডাক্টটি নিতে চাই: '+p.name+' | Colour: '+col.name+' | Size: '+sel.size)}" target="_blank">💬 WhatsApp এ অর্ডার করুন</a>`; }
 function addCart(){cart+=sel.qty;document.getElementById('cart').innerText=cart;alert('✅ কার্টে যোগ হয়েছে!');}
 function openOrder(){ let p=products[sel.idx]; let col=p.colours[sel.cIdx]; document.getElementById('orderModal').style.display='block'; document.getElementById('orderSummary').innerHTML=`<div style="display:flex;gap:10px;background:#fff8f5;padding:10px;border-radius:12px;margin:10px 0"><img src="${col.imgs[sel.imgIdx]||col.imgs[0]}" style="width:70px;height:70px;object-fit:cover;border-radius:10px"><div><b>${p.name}</b><br>Colour: <b>${col.name}</b> | Size: <b>${sel.size}</b> | Qty: <b>${sel.qty}</b><br>দাম: ৳${p.price} x ${sel.qty} = <b>৳${p.price*sel.qty}</b></div></div>`; updateTotal(); document.getElementById('oArea').onchange=updateTotal; }
 function updateTotal(){ let p=products[sel.idx]; let area=document.getElementById('oArea').value; let dc=settings.dc[area]||80; let sub=p.price*sel.qty; document.getElementById('totalBox').innerHTML=`প্রোডাক্টের দাম: ৳${sub}<br>ডেলিভারি চার্জ (${area=='dhaka'?'ঢাকা সিটি':area=='sub'?'সাব-ঢাকা':'ঢাকার বাইরে'}): ৳${dc}<br><b style="font-size:18px;color:#c2185b">সর্বমোট: ৳${sub+dc}</b><br><small>ক্যাশ অন ডেলিভারি - প্রোডাক্ট হাতে পেয়ে টাকা দিবেন</small>`; }
