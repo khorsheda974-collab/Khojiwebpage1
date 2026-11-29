@@ -11,9 +11,8 @@ header{padding:14px 18px;display:flex;justify-content:space-between;align-items:
 .hero{text-align:center;padding:22px 14px}.hero h1{font-size:28px;line-height:1.3}.hero h1 span{color:#c2185b}.hero p{color:#777;font-size:14px;margin-top:6px}
 .railWrap{background:linear-gradient(#fff,#fff0f3);margin:12px;border-radius:22px;padding:10px 10px 4px;box-shadow:0 10px 30px rgba(0,0,0,.07);overflow:hidden}
 .rod{height:8px;background:#222;border-radius:10px;margin:22px 8px 0;position:relative}.rod:before,.rod:after{content:"";position:absolute;width:8px;height:28px;background:#222;top:-22px}.rod:before{left:10px}.rod:after{right:10px}
-.rail{display:flex;justify-content:space-around;align-items:flex-start;min-height:300px}
-.item{width:19%;text-align:center;cursor:pointer;transform-origin:top center;animation:sway 3.5s ease-in-out infinite}
-.item:nth-child(2){animation-delay:.4s}.item:nth-child(3){animation-delay:.8s}.item:nth-child(4){animation-delay:.2s}.item:nth-child(5){animation-delay:.6s}
+.rail{display:flex;justify-content:space-around;align-items:flex-start;min-height:300px;flex-wrap:wrap;gap:8px}
+.item{width:30%;max-width:160px;text-align:center;cursor:pointer;transform-origin:top center;animation:sway 3.5s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
 .item:hover{animation:swing .6s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 .hanger{width:34px;height:18px;border:2.5px solid #999;border-bottom:none;border-radius:20px 20px 0 0;margin:0 auto}.hanger i{display:block;width:2px;height:8px;background:#999;margin:-8px auto 0}
@@ -47,9 +46,7 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6p
 <div class="grid"><div class="card"><h3>⭐ কেন KHOJI?</h3><p style="font-size:14px;line-height:1.8;margin-top:6px">✔ প্রিমিয়াম ফেব্রিক্স, পারফেক্ট ফিটিং<br>✔ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি<br>✔ সাইজ না মিললে সহজ এক্সচেঞ্জ</p></div></div>
 <p class="adminLink" onclick="showLogin()">Admin Login</p>
 </div>
-
 <div id="loginBox"><div style="max-width:360px;margin:50px auto;background:#fff;padding:24px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1)"><h2>🔒 অ্যাডমিন প্যানেল</h2><input type="password" id="pass" placeholder="পাসওয়ার্ড দিন"><button class="btn" onclick="checkPass()">প্রবেশ করুন</button><p onclick="back()" style="margin-top:12px;color:#c2185b">← দোকানে ফিরে যান</p></div></div>
-
 <div id="adminPage"><h2>👋 স্বাগতম অ্যাডমিন</h2><p>মোট অর্ডার: <b id="total">0</b></p>
 <div style="background:#fff;padding:16px;border-radius:16px;margin:14px 0">
 <h3>➕ নতুন প্রোডাক্ট যোগ করুন</h3>
@@ -61,15 +58,4 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6p
 <div id="colorList"></div>
 <button class="btn btn3" onclick="addColorBox()">+ Aro Colour Add Korun</button>
 <button class="btn" onclick="addProduct()">✅ প্রোডাক্ট সংরক্ষণ করুন</button>
-</div>
-<h3>📦 অর্ডারসমূহ - Pic + Colour + Size soho</h3><div id="orders"></div>
-<h3 style="margin-top:16px">🗑️ প্রোডাক্ট মুছুন</h3><div id="prodList"></div>
-<button class="btn btn2" onclick="back()">দোকানে ফিরে যান</button>
-</div>
-
-<script>
-let products=JSON.parse(localStorage.getItem('khoji3'))||[
-{name:"প্রিমিয়াম ডাবল লেয়ার আবায়া",price:1850,old:2450,sizes:["S","M","L","XL"],colours:[{name:"Kalo",hex:"#111",imgs:["https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600","https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600"]},{name:"Merun",hex:"#7b1e2b",imgs:["https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600"]}]},
-{name:"লাক্সারি এমব্রয়ডারি বোরকা",price:2250,old:2950,sizes:["M","L","XL"],colours:[{name:"Kalo",hex:"#111",imgs:["https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"]},{name:"Beguni",hex:"#4a148c",imgs:["https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600"]}]}
-];
-let colorData=[]; let cart=0, sel={cIdx:0,size:"M",qty
+<button class="btn btn2" onclick="if(confirm('Sob product muche notun kore suru korba?')){localStorage.removeItem('
