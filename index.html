@@ -5,18 +5,18 @@
 <title>KHOJI - Premium Modest Fashion</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#fffaf7;max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 30px rgba(0,0,0,.08)}
+body{background:#fffaf7;max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 30px rgba(0,0,0,.08);position:relative;overflow-x:hidden}
 header{position:sticky;top:0;z-index:99;background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06);overflow:hidden}
 .logo{font-size:36px;font-weight:900;letter-spacing:2px;line-height:1;white-space:nowrap;flex-shrink:0;background:linear-gradient(135deg,#c2185b 20%,#ff6e9a 50%,#673ab7 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .logo small{display:block;font-size:9px;letter-spacing:4px;color:#999;-webkit-text-fill-color:#999;font-weight:700;margin-top:2px}
 .waBtn{background:#25D366;color:#fff;padding:10px 16px;border-radius:22px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;flex-shrink:0}
 .cartBtn{background:#111;color:#fff;border:none;padding:10px 14px;border-radius:22px;font-weight:800;font-size:14px;cursor:pointer}
+.soundBtn{background:#fff0f3;color:#c2185b;border:2px solid #ffd1dc;padding:9px 12px;border-radius:22px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
 .hero{text-align:center;padding:22px 14px 14px}.hero h1{font-size:30px;line-height:1.35}.hero h1 span{color:#c2185b}.hero p{color:#888;font-size:14px;margin-top:8px;line-height:1.5}
 .secTitle{padding:10px 16px;font-size:19px;font-weight:800}
-.railWrap{background:linear-gradient(#fff,#fff0f3);margin:10px;border-radius:20px;padding:8px 8px 4px;box-shadow:0 10px 30px rgba(0,0,0,.07);overflow:hidden}
+.railWrap{background:linear-gradient(#fff,#fff0f3);margin:10px;border-radius:20px;padding:8px 8px 4px;box-shadow:0 10px 30px rgba(0,0,0,.07);overflow:hidden;position:relative}
 .rod{height:8px;background:#222;border-radius:10px;margin:22px 8px 0;position:relative}.rod:before,.rod:after{content:"";position:absolute;width:8px;height:28px;background:#222;top:-22px}.rod:before{left:10px}.rod:after{right:10px}
-/* HAT DIYE SORANO + NIJE NIJE CHOLA - 2 TAI HOBE */
-.rail{display:flex;gap:10px;overflow-x:auto;padding:12px 6px;scrollbar-width:none;scroll-snap-type:none;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;cursor:grab;user-select:none}.rail:active{cursor:grabbing}.rail::-webkit-scrollbar{display:none}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:12px 6px;scrollbar-width:none;scroll-snap-type:none;touch-action:pan-x;-webkit-overflow-scrolling:touch;cursor:grab;user-select:none}.rail:active{cursor:grabbing}.rail::-webkit-scrollbar{display:none}
 .catItem,.item{flex:0 0 128px;text-align:center;cursor:pointer;transform-origin:top center;animation:sway 3.2s ease-in-out infinite;scroll-snap-align:start;flex-shrink:0}
 @keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
 .catItem:hover,.item:hover{animation:swing .6s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
@@ -51,14 +51,22 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radiu
 .badge{padding:3px 9px;border-radius:20px;font-size:12px;font-weight:800}.bPending{background:#fff3cd;color:#856404}.bCourier{background:#d4edda;color:#155724}.bDone{background:#cce5ff;color:#004085}
 .toggleOn{background:#2e7d32;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:700}.toggleOff{background:#999;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:700}
 .cartRow{display:flex;gap:10px;background:#fff8f5;padding:10px;border-radius:12px;margin:8px 0;align-items:center}
+#birdLayer{position:absolute;top:0;left:0;width:100%;height:820px;pointer-events:none;z-index:50;overflow:hidden}
+.bird{position:absolute;font-size:26px;cursor:pointer;pointer-events:auto;transition:left 1.2s ease-in-out, top 1.2s ease-in-out, transform .6s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2));line-height:1;user-select:none}
+.bird.sitting{animation:birdSit 1.6s ease-in-out infinite}
+@keyframes birdSit{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
+.bird.flying{animation:birdFly .3s ease-in-out infinite}
+@keyframes birdFly{0%,100%{transform:translateY(0) scale(1.1) rotate(-8deg)}50%{transform:translateY(-6px) scale(1.15) rotate(8deg)}}
+.birdTalk{position:absolute;background:#fff;border:1px solid #ffd1dc;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:800;color:#c2185b;white-space:nowrap;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.1);opacity:0;transition:opacity .3s;transform:translate(-50%,-100%)}
 @media(max-width:480px){body{box-shadow:none}.hero h1{font-size:28px}.catItem,.item{flex:0 0 128px}.catBox{height:178px}.cloth{height:250px}#detail{margin:10px;padding:14px}.modalIn{margin:8px;padding:18px}}
 @media(min-width:481px){.catItem,.item{flex:0 0 138px}}
 </style>
 </head>
 <body>
-<header><div class="logo">KHOJI.<small>PREMIUM MODEST FASHION</small></div><div style="display:flex;gap:8px;align-items:center"><button class="cartBtn" onclick="openCart()">🛍️ Cart (<b id="cart">0</b>)</button><a id="waTop" class="waBtn" href="#" target="_blank">WhatsApp</a></div></header>
+<div id="birdLayer"></div>
+<header><div class="logo">KHOJI.<small>PREMIUM MODEST FASHION</small></div><div style="display:flex;gap:6px;align-items:center"><button class="soundBtn" id="soundBtn" onclick="toggleSound()">🔊 Sound: On</button><button class="cartBtn" onclick="openCart()">🛍️ Cart (<b id="cart">0</b>)</button><a id="waTop" class="waBtn" href="#" target="_blank">WhatsApp</a></div></header>
 <div id="shop">
-<div class="hero"><h1>আমাদের <span>ওয়ারড্রোব</span> থেকে<br>আপনার পছন্দেরটি বেছে নিন</h1><p>ক্যাটাগরিতে টাচ করুন • জামায় টাচ করলে দুলবে • ক্লিক করলে ডিটেইলস দেখুন<br>এক সাথে অনেকগুলো প্রোডাক্ট Cart এ নিয়ে একবারে Order করুন</p></div>
+<div class="hero"><h1>আমাদের <span>ওয়ারড্রোব</span> থেকে<br>আপনার পছন্দেরটি বেছে নিন</h1><p>ক্যাটাগরিতে টাচ করুন • জামায় টাচ করলে দুলবে • ক্লিক করলে ডিটেইলস দেখুন<br>এক সাথে অনেকগুলো প্রোডাক্ট Cart এ নিয়ে একবারে Order করুন<br><span style="color:#c2185b;font-weight:800">🐦 পাখিদের উপর ক্লিক করো - ওরা ডাক দিয়ে উড়ে যাবে!</span></p></div>
 <div class="secTitle">📂 ক্যাটাগরি</div>
 <div class="railWrap"><div class="rod"></div><div class="rail" id="catRail"></div><p style="text-align:center;font-size:13px;color:#888;padding:4px">👆 হাত দিয়ে টেনে দেখুন - না টানলে নিজে নিজে চলবে</p></div>
 <div class="secTitle" id="prodTitle">✨ সব প্রোডাক্ট</div>
@@ -147,31 +155,130 @@ function saveDC(){ settings.dc={dhaka:+document.getElementById('dc1').value||80,
 function saveSheet(){ settings.sheet=document.getElementById('sheetUrl').value.trim(); saveAll(); alert('✅ Google Sheet Link সেভ হয়েছে! এখন নিচে গিয়ে নতুন Code বানিয়ে নাও।'); }
 function makeExport(){ saveAll(); let fullHtml="<!DOCTYPE html>\n"+document.documentElement.outerHTML; let newData="//__KHOJI_DATA_START__\n"+"let settings="+JSON.stringify(settings)+";\n"+"let cats="+JSON.stringify(cats)+";\n"+"let products="+JSON.stringify(products)+";\n"+"//__KHOJI_DATA_END__"; fullHtml=fullHtml.replace(/\/\/__KHOJI_DATA_START__[\s\S]*?\/\/__KHOJI_DATA_END__/,newData); fullHtml=fullHtml.replace(/<div id="shop"[^>]*>/,'<div id="shop">'); fullHtml=fullHtml.replace(/<div id="adminPage"[^>]*>/,'<div id="adminPage">'); fullHtml=fullHtml.replace(/<div id="loginBox"[^>]*>/,'<div id="loginBox">'); fullHtml=fullHtml.replace(/<div id="orderModal"[^>]*>/,'<div id="orderModal">'); fullHtml=fullHtml.replace(/<div id="cartModal"[^>]*>/,'<div id="cartModal">'); fullHtml=fullHtml.replace(/<div id="detail"[^>]*>/,'<div id="detail"></div><div id="detail-hidden" style="display:none">'); fullHtml=fullHtml.replace(/<div id="exportBox"[^>]*>/,'<div id="exportBox">'); fullHtml=fullHtml.replace('id="detail-hidden"','id="detail"'); document.getElementById('exportCode').value=fullHtml; document.getElementById('exportBox').style.display='block'; document.getElementById('exportBox').scrollIntoView({behavior:'smooth'}); alert('✅ নতুন Code বানানো হয়ে গেছে! এখন নিচের Copy বাটনে ক্লিক করো।'); }
 function copyExport(){ let ta=document.getElementById('exportCode'); ta.select(); ta.setSelectionRange(0,999999); navigator.clipboard.writeText(ta.value).then(()=>{alert('✅ Copy হয়ে গেছে! এখন GitHub এ গিয়ে index.html এ Paste করো।');}).catch(()=>{document.execCommand('copy'); alert('✅ Copy হয়ে গেছে!');}); }
-// AUTO + MANUAL - 2 TAI CHOLBE
-let autoPaused=false, pauseTimer=null;
-function pauseAuto(){ autoPaused=true; clearTimeout(pauseTimer); pauseTimer=setTimeout(()=>{autoPaused=false},5000); }
+// AUTO - EKHON THIK MOTO CHOLBE - HAT DILE THAMBE, CHERE DILE ABAR CHOLBE
+let autoPaused=false, pauseTimer=null, isUserTouching=false;
+function pauseAuto(){ autoPaused=true; clearTimeout(pauseTimer); pauseTimer=setTimeout(()=>{ if(!isUserTouching) autoPaused=false; },2500); }
 function startAutoScroll(){
   ['catRail','rail'].forEach(id=>{
     let el=document.getElementById(id);
     if(!el) return;
-    el.addEventListener('touchstart',pauseAuto,{passive:true});
-    el.addEventListener('touchmove',pauseAuto,{passive:true});
-    el.addEventListener('touchend',pauseAuto,{passive:true});
-    el.addEventListener('mousedown',pauseAuto);
-    el.addEventListener('wheel',pauseAuto,{passive:true});
-    el.addEventListener('scroll',()=>{ if(!autoPaused) pauseAuto(); },{passive:true});
+    el.addEventListener('touchstart',()=>{ isUserTouching=true; autoPaused=true; },{passive:true});
+    el.addEventListener('touchend',()=>{ isUserTouching=false; pauseAuto(); },{passive:true});
+    el.addEventListener('touchcancel',()=>{ isUserTouching=false; pauseAuto(); },{passive:true});
+    el.addEventListener('mousedown',()=>{ isUserTouching=true; autoPaused=true; });
+    el.addEventListener('mouseup',()=>{ isUserTouching=false; pauseAuto(); });
+    el.addEventListener('mouseleave',()=>{ isUserTouching=false; pauseAuto(); });
   });
+  // Aste aste cholbe - proti 20ms e 1px
   setInterval(()=>{
-    if(autoPaused) return;
+    if(autoPaused || isUserTouching) return;
     ['catRail','rail'].forEach(id=>{
       let el=document.getElementById(id);
-      if(!el || el.children.length<=3) return;
-      el.scrollLeft += 0.6;
-      if(el.scrollLeft + el.clientWidth >= el.scrollWidth - 2){ el.scrollLeft = 0; }
+      if(!el) return;
+      // Jodi product kom thake, tao cholbe - na hole 0 te fire asbe
+      if(el.scrollWidth <= el.clientWidth + 5) return;
+      el.scrollLeft += 0.8;
+      if(el.scrollLeft + el.clientWidth >= el.scrollWidth - 2){
+        // Seshe gele 1 sec thambe, tarpor suru theke abar
+        autoPaused=true;
+        setTimeout(()=>{ el.scrollLeft=0; autoPaused=false; },800);
+      }
     });
-  },30);
+  },20);
 }
-renderAll(); startAutoScroll();
+let soundOn=true, audioCtx=null;
+function toggleSound(){
+  soundOn=!soundOn;
+  document.getElementById('soundBtn').innerText=soundOn?'🔊 Sound: On':'🔇 Sound: Off';
+  if(soundOn){ playChirp(); }
+}
+function playChirp(){
+  if(!soundOn) return;
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state=='suspended') audioCtx.resume();
+    let t=audioCtx.currentTime;
+    for(let i=0;i<3;i++){
+      let osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+      osc.type='sine';
+      let start=t + i*0.18;
+      osc.frequency.setValueAtTime(2200+Math.random()*800, start);
+      osc.frequency.exponentialRampToValueAtTime(3200+Math.random()*800, start+0.07);
+      osc.frequency.exponentialRampToValueAtTime(1800, start+0.14);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.12, start+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start+0.15);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(start); osc.stop(start+0.16);
+    }
+  }catch(e){}
+}
+function playSoftChirp(){
+  if(!soundOn) return;
+  try{
+    if(!audioCtx) return;
+    if(audioCtx.state=='suspended') return;
+    let t=audioCtx.currentTime;
+    let osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.type='sine';
+    osc.frequency.setValueAtTime(2500, t);
+    osc.frequency.exponentialRampToValueAtTime(1800, t+0.1);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.05, t+0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t+0.12);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t+0.13);
+  }catch(e){}
+}
+let birdSpots=[
+  {left:18, top:105},{left:380, top:110},{left:200, top:150},
+  {left:30, top:290},{left:380, top:295},{left:210, top:290},
+  {left:35, top:570},{left:380, top:575},{left:200, top:575},
+  {left:60, top:720},{left:340, top:720}
+];
+let birdTalks=['Chirp Chirp! 🐦','Hi Apu! 💕','KHOJI Sundor na? ✨','Amake dhoro! 😜','Ure gelam! 🕊️','Shopping koro! 🛍️'];
+function createBirds(){
+  let layer=document.getElementById('birdLayer');
+  let emojis=['🐦','🕊️','🐤'];
+  emojis.forEach((em,i)=>{
+    let b=document.createElement('div');
+    b.className='bird sitting';
+    b.innerText=em;
+    let spot=birdSpots[i*3];
+    b.style.left=spot.left+'px'; b.style.top=spot.top+'px';
+    let talk=document.createElement('div');
+    talk.className='birdTalk'; talk.innerText='Chirp Chirp! 🐦';
+    b.appendChild(talk);
+    b.onclick=(e)=>{
+      e.stopPropagation();
+      playChirp();
+      flyBird(b, talk);
+    };
+    layer.appendChild(b);
+    setInterval(()=>{
+      if(Math.random()<0.5){ playSoftChirp(); flyBird(b, talk, false); }
+    }, 5000 + i*2000);
+  });
+}
+function flyBird(b, talk, showTalk=true){
+  b.classList.remove('sitting'); b.classList.add('flying');
+  if(showTalk){
+    talk.innerText=birdTalks[Math.floor(Math.random()*birdTalks.length)];
+    talk.style.opacity='1';
+    setTimeout(()=>talk.style.opacity='0',1500);
+  }
+  let curLeft=parseInt(b.style.left), curTop=parseInt(b.style.top);
+  b.style.left=(curLeft+ (Math.random()<0.5?-60:60))+'px';
+  b.style.top=Math.max(60, curTop-80)+'px';
+  setTimeout(()=>{
+    let spot=birdSpots[Math.floor(Math.random()*birdSpots.length)];
+    b.style.left=spot.left+'px'; b.style.top=spot.top+'px';
+    setTimeout(()=>{
+      b.classList.remove('flying'); b.classList.add('sitting');
+    },1200);
+  },500);
+}
+renderAll(); startAutoScroll(); createBirds();
 </script>
 </body>
 </html>
