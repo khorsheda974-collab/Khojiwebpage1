@@ -80,6 +80,7 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;ma
 <div class="chick" id="chick1">🐥<span>চিক চিক!</span></div>
 <div class="chick" id="chick2">🐤<span>ভয় পাইসি!</span></div>
 <script>
+let isAdminMode = sessionStorage.getItem('khoji_admin')==='1';
 let settings={pass:'11221122',wa:'8801712345678',ghUser:'khorsheda974-collab',ghToken:'',ghRepo:'Khojiwebpage1'};
 try{let s=JSON.parse(localStorage.getItem('khoji_settings')); if(s) settings=s; if(!settings.ghRepo || settings.ghRepo.toLowerCase()==='borka') settings.ghRepo='Khojiwebpage1';}catch(e){}
 let cats=['বোরকা','আবায়া','হিজাব'];
@@ -108,7 +109,7 @@ async function saveGH(){
   document.getElementById('ghTest').innerText='⏳ Token test hocche...';
   let ok = await testGitHub();
   if(ok){ document.getElementById('ghTest').innerText='✅ Token thik ase! Ekhon sob GitHub e jabe.'; await forceSyncToGitHub(); }
-  else { document.getElementById('ghTest').innerText='❌ Token kaj kortese na! ghp_ token ta abar copy kore bosao, repo te tick ase kina dekho.'; }
+  else { document.getElementById('ghTest').innerText='❌ Token kaj kortese na! ghp_ token ta abar copy kore bosao.'; }
 }
 async function testGitHub(){
   if(!settings.ghToken) return false;
@@ -117,18 +118,17 @@ async function testGitHub(){
     return r.ok;
   }catch(e){ return false; }
 }
-// GitHub theke file ana
 async function fetchGitHubFile(filename){
   let branches=['main','master'];
   for(let br of branches){
     try{
-      let r=await fetch('https://raw.githubusercontent.com/'+settings.ghUser+'/'+settings.ghRepo+'/'+br+'/'+filename+'?t='+Date.now());
+      // Customer er jonno cache bust - sob somoy notun ta anbe
+      let r=await fetch('https://raw.githubusercontent.com/'+settings.ghUser+'/'+settings.ghRepo+'/'+br+'/'+filename+'?t='+Date.now()+'&r='+Math.random(), {cache:'no-store'});
       if(r.ok){ let t=await r.text(); try{ return {data:JSON.parse(t), branch:br}; }catch(e){ return null; } }
     }catch(e){}
   }
   return null;
 }
-// GitHub e file lekha - SHA soho
 async function writeGitHubFile(filename, obj){
   if(!settings.ghToken) return false;
   try{
@@ -138,9 +138,8 @@ async function writeGitHubFile(filename, obj){
     if(get.ok){ let j=await get.json(); sha=j.sha; }
     let content=btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
     let put=await fetch(api,{method:'PUT',headers:{'Authorization':'Bearer '+settings.ghToken,'Content-Type':'application/json','Accept':'application/vnd.github.v3+json'},body:JSON.stringify({message:'Sync '+filename+' '+new Date().toISOString(), content:content, sha:sha})});
-    if(!put.ok){ let txt=await put.text(); console.log('GH write fail',filename,txt); }
     return put.ok;
-  }catch(e){ console.log(e); return false; }
+  }catch(e){ return false; }
 }
 async function uploadImageToGitHub(base64, filename){
   let api='https://api.github.com/repos/'+settings.ghUser+'/'+settings.ghRepo+'/contents/images/'+filename;
@@ -149,12 +148,10 @@ async function uploadImageToGitHub(base64, filename){
   if(data.content && data.content.download_url) return data.content.download_url;
   return null;
 }
-// Sob kichu GitHub e pathano - products + settings (wa, cats)
 async function forceSyncToGitHub(){
-  if(!settings.ghToken){ setSyncMsg('GitHub Sync: Token nai, local e save hoise'); return false; }
+  if(!settings.ghToken){ setSyncMsg('GitHub Sync: Token nai'); return false; }
   if(isSyncing) return false;
   isSyncing=true; setSyncMsg('☁️ GitHub e Sync hocche...');
-  // Vari pic thakle age GitHub link banai
   for(let i=0;i<products.length;i++){
     if(products[i].img && products[i].img.indexOf('data:image')===0){
       let b64=products[i].img.split(',')[1];
@@ -169,46 +166,49 @@ async function forceSyncToGitHub(){
   if(ok1 && ok2){ setSyncMsg('✅ GitHub Sync Done - '+new Date().toLocaleTimeString()); return true; }
   else { setSyncMsg('❌ GitHub Sync Fail - Token check koro'); return false; }
 }
-// Compatibility: ager function gula ekhon forceSync ke dake
 async function saveProductsToGitHub(){ return await forceSyncToGitHub(); }
-// Load: GitHub notun hole GitHub nao, local notun hole local ke GitHub e pathao
+// *** CUSTOMER FIX: Customer hole sob somoy GitHub er ta e nibe, purano local bad ***
+// Admin hole sudhu tar nijer change ke somman korbe
 async function loadFromGitHub(){
   if(isSyncing) return;
   if(!settings.ghUser || !settings.ghRepo) return;
   try{
     let pRes = await fetchGitHubFile('products.json');
     let sRes = await fetchGitHubFile('settings.json');
-    // Settings sync - GitHub er WA / Cats
+    // Customer hole settings o GitHub theke nibe - WA number, Cats
     if(sRes && sRes.data){
       let d=sRes.data;
-      // Jodi GitHub er settings notun hoy, oita nao. Naile local tai thakbe.
-      if(d.wa && d.updatedAt && d.updatedAt > lastLocalSave){
-        settings.wa=d.wa; if(d.cats && d.cats.length) cats=d.cats; if(d.pass) settings.pass=d.pass;
-      } else if(d.wa && !localStorage.getItem('khoji_products')){
-        settings.wa=d.wa; if(d.cats && d.cats.length) cats=d.cats;
+      if(!isAdminMode){
+        // Customer: GitHub e ja ase oita e final
+        if(d.wa) settings.wa=d.wa;
+        if(d.cats && d.cats.length) cats=d.cats;
+        if(d.pass) settings.pass=d.pass;
+      } else {
+        if(d.wa && d.updatedAt && d.updatedAt > lastLocalSave){ settings.wa=d.wa; if(d.cats && d.cats.length) cats=d.cats; }
       }
     }
     if(pRes && pRes.data){
       let ghProducts = pRes.data.products || pRes.data;
       let ghTime = pRes.data.updatedAt || 0;
-      if(Array.isArray(ghProducts) && ghProducts.length>=0){
-        // Jodi local e kichu na thake, GitHub tai nao
+      if(Array.isArray(ghProducts)){
+        if(!isAdminMode){
+          // CUSTOMER: GitHub er ta e 100% nibe, local er purano ta muche dibe
+          products=ghProducts.map(function(p){return {img:p.img,cat:p.cat,body:p.body,long:p.long,price:p.price,old:p.old,active:p.active!==false};});
+          // Local o update kore dao jate poreo thik thake
+          try{localStorage.setItem('khoji_products',JSON.stringify(products)); localStorage.setItem('khoji_cats',JSON.stringify(cats)); localStorage.setItem('khoji_settings',JSON.stringify(settings));}catch(e){}
+          renderHome(); return;
+        }
+        // ADMIN: jodi GitHub notun hoy, GitHub nao. Jodi local notun hoy, local ke GitHub e pathao
         let localRaw = JSON.parse(localStorage.getItem('khoji_products')||'[]');
         if(localRaw.length===0){
           products=ghProducts.map(function(p){return {img:p.img,cat:p.cat,body:p.body,long:p.long,price:p.price,old:p.old,active:p.active!==false};});
           saveAll(); renderHome(); return;
         }
-        // Jodi GitHub notun hoy, GitHub nao
         if(ghTime > lastLocalSave){
           products=ghProducts.map(function(p){return {img:p.img,cat:p.cat,body:p.body,long:p.long,price:p.price,old:p.old,active:p.active!==false};});
           saveAll(); renderHome(); return;
         }
-        // Jodi local notun hoy (tumi Delete korso), local ke GitHub e pathao - GitHub ke overwrite koro
-        if(lastLocalSave > ghTime){
-          // Local notun, GitHub ke update koro, GitHub theke ana lagbe na
-          if(settings.ghToken) forceSyncToGitHub();
-          return;
-        }
+        if(lastLocalSave > ghTime && settings.ghToken){ forceSyncToGitHub(); return; }
       }
     }
   }catch(e){}
@@ -234,8 +234,8 @@ function renderHome(){
  }catch(e){}
 }
 function showLogin(){ document.getElementById('shop').style.display='none';document.getElementById('loginBox').style.display='block'; try{history.pushState({page:'login'},'',' #login');}catch(e){} adminOpen=true; }
-function back(){ document.getElementById('shop').style.display='block';document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='none'; adminOpen=false; if(window.history.state && window.history.state.page){try{history.back();}catch(e){}} renderHome(); }
-function checkPass(){if(document.getElementById('pass').value==settings.pass){document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='block';document.getElementById('waNum').value=settings.wa;updateGH();renderHome();showTab('upload');}else alert('❌ ভুল পাসওয়ার্ড!');}
+function back(){ document.getElementById('shop').style.display='block';document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='none'; adminOpen=false; isAdminMode=false; sessionStorage.removeItem('khoji_admin'); if(window.history.state && window.history.state.page){try{history.back();}catch(e){}} renderHome(); }
+function checkPass(){if(document.getElementById('pass').value==settings.pass){isAdminMode=true; sessionStorage.setItem('khoji_admin','1'); document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='block';document.getElementById('waNum').value=settings.wa;updateGH();renderHome();showTab('upload');}else alert('❌ ভুল পাসওয়ার্ড!');}
 async function addCategory(){let n=document.getElementById('catName').value.trim();if(!n)return alert('ক্যাটাগরি নাম দিন');cats.push(n);saveAll();renderHome(); setSyncMsg('☁️ Category GitHub e jacche...'); let ok=await forceSyncToGitHub(); alert(ok?'✅ Category GitHub eo add hoye gese!':'⚠️ Local e add hoise, GitHub e jay nai - Token check koro');}
 async function delCat(i){if(confirm('এই ক্যাটাগরি মুছবেন?')){cats.splice(i,1);saveAll();renderHome(); let ok=await forceSyncToGitHub(); alert(ok?'✅ Category GitHub thekeo muche gese':'⚠️ Local theke muche gese, GitHub e jay nai');}}
 async function toggleActive(i){
@@ -244,7 +244,7 @@ async function toggleActive(i){
   setSyncMsg('☁️ Active/Inactive GitHub e jacche...');
   let ok = await forceSyncToGitHub();
   if(!ok) alert('⚠️ Local e Inactive hoise, kintu GitHub e jay nai! Token ta Settings e bosano ase kina dekho.');
-  else alert(products[i].active ? '✅ GitHub eo Active hoye gese!' : '✅ GitHub eo Inactive hoye gese!');
+  else alert(products[i].active ? '✅ GitHub eo Active hoye gese!' : '✅ GitHub eo Inactive hoye gese! Customer ar dekhbe na.');
 }
 async function delProd(i){
   if(!confirm('Ei chobi ekdom muche felben? GitHub thekeo muche jabe.')) return;
@@ -253,7 +253,7 @@ async function delProd(i){
   setSyncMsg('☁️ Delete GitHub e jacche...');
   let ok = await forceSyncToGitHub();
   if(!ok) alert('⚠️ Local theke muche gese, kintu GitHub e jay nai! Token check koro.');
-  else alert('✅ GitHub thekeo Delete hoye gese! Refresh dileo ar asbe na.');
+  else alert('✅ GitHub thekeo Delete hoye gese! Customer ar dekhbe na.');
 }
 function clearAll(){let p=prompt('⚠️ সব Delete করতে চান?\nPassword দিন:');if(p===null) return;if(p!==settings.pass){alert('❌ ভুল Password!');return;}if(!confirm('সত্যিই সব মুছবেন? GitHub thekeo muche jabe.')) return;localStorage.clear(); location.reload();}
 async function changeWA(){let w=document.getElementById('waNum').value.trim();if(!w)return alert('নম্বর দিন');settings.wa=w.replace(/^0/,'880');saveAll();renderHome(); setSyncMsg('☁️ WhatsApp Number GitHub e jacche...'); let ok=await forceSyncToGitHub(); alert(ok?'✅ WhatsApp Number GitHub eo change hoye gese! Customer notun number e msg pabe.':'⚠️ Local e change hoise, GitHub e jay nai - Token check koro');}
@@ -302,7 +302,7 @@ function navLight(d){lightIdx=(lightIdx+d+lightList.length)%lightList.length;sho
 function closeLight(){ let wasOpen=lightOpen; document.getElementById('light').style.display='none'; lightOpen=false; if(wasOpen && window.history.state && window.history.state.page==='pic'){try{history.back();}catch(e){}} }
 window.addEventListener('popstate',function(e){
  if(lightOpen){ document.getElementById('light').style.display='none'; lightOpen=false; return; }
- if(adminOpen){ document.getElementById('shop').style.display='block'; document.getElementById('loginBox').style.display='none'; document.getElementById('adminPage').style.display='none'; adminOpen=false; renderHome(); return; }
+ if(adminOpen){ document.getElementById('shop').style.display='block'; document.getElementById('loginBox').style.display='none'; document.getElementById('adminPage').style.display='none'; adminOpen=false; isAdminMode=false; sessionStorage.removeItem('khoji_admin'); renderHome(); return; }
 });
 let sx=0;document.getElementById('lightImg').addEventListener('touchstart',function(e){sx=e.touches[0].clientX;});document.getElementById('lightImg').addEventListener('touchend',function(e){let dx=e.changedTouches[0].clientX-sx;if(dx<-50)navLight(1);if(dx>50)navLight(-1);});
 try{
@@ -349,6 +349,8 @@ try{
 }catch(e){}
 renderHome();
 loadFromGitHub();
+// Customer er jonno 10 sec pore abar GitHub check - jodi tumi tokhon Delete koro, customer er ta auto update hobe
+setInterval(function(){ if(!isAdminMode) loadFromGitHub(); }, 10000);
 </script>
 </body>
 </html>
