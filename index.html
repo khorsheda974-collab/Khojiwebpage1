@@ -40,5 +40,171 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;ma
 .lightTop{display:flex;justify-content:space-between;align-items:center;padding:12px;color:#fff}.lightTop button{background:rgba(255,255,255,.2);color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:18px}
 .navBtn{position:absolute;top:45%;background:rgba(255,255,255,.9);border:none;width:44px;height:44px;border-radius:50%;font-size:22px;font-weight:800}
 #prevBtn{left:10px}#nextBtn{right:10px}
-/* MURGI - CHOTO + FULL SCREEN */
-.chick{position:fixed;z-index:95;font-size:24px;cursor:pointer;user-select:none;line-height:1;transition:transform .15s;touch-action:manipulation;filter:drop-shadow(0 2px 3px rgba(0,
+.chick{position:fixed;z-index:95;font-size:24px;cursor:pointer;user-select:none;line-height:1;touch-action:manipulation}
+.chick span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:#fff;padding:2px 7px;border-radius:12px;font-size:11px;font-weight:800;white-space:nowrap;display:none;box-shadow:0 2px 8px rgba(0,0,0,.25);color:#333}
+</style>
+</head>
+<body>
+<header><div class="logo">KHOJI<span>.</span></div><a id="waTop" class="waTop" href="#" target="_blank">WhatsApp</a></header>
+<div id="shop">
+<div class="hero"><h1>আমাদের <span>ওয়ারড্রোব</span> থেকে<br>আপনার পছন্দেরটি বেছে নিন</h1><p>ছবিতে ক্লিক করলে বড় হবে • পছন্দ হলে WhatsApp করুন</p></div>
+<div class="cats" id="catBar"></div>
+<div class="gallery" id="gallery"></div>
+<a id="waBig" class="waBig" href="#" target="_blank">💬 WhatsApp এ যোগাযোগ করুন</a>
+<p class="adminLink" onclick="showLogin()">Admin Login</p>
+</div>
+<div id="loginBox"><div style="max-width:360px;margin:50px auto;background:#fff;padding:24px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1)"><h2>🔒 অ্যাডমিন প্যানেল</h2><input type="password" id="pass" placeholder="পাসওয়ার্ড দিন"><button class="btn" onclick="checkPass()">প্রবেশ করুন</button><p onclick="back()" style="margin-top:12px;color:#c2185b">← দোকানে ফিরে যান</p></div></div>
+<div id="adminPage">
+<h2>👋 স্বাগতম অ্যাডমিন</h2><p>মোট ছবি: <b id="totalP">0</b> | GitHub: <b id="ghStatus">Not Connected ❌</b></p>
+<div class="adminTabs">
+<button class="tabBtn sel" id="tb-upload" onclick="showTab('upload')">📸 Product Upload</button>
+<button class="tabBtn" id="tb-list" onclick="showTab('list')">🗂️ Product List</button>
+<button class="tabBtn" id="tb-cat" onclick="showTab('cat')">📂 Category</button>
+<button class="tabBtn" id="tb-set" onclick="showTab('set')">⚙️ Settings</button>
+</div>
+<div id="tab-upload" class="adminTab show"><div class="box"><h3>📸 Product Upload - INSTANT ⚡</h3>
+<select id="upCat"></select><input id="upBody" placeholder="Body - যেমন: 44 / 46"><input id="upLong" placeholder="Long - যেমন: 52 / 54 / 56"><input id="upPrice" type="number" placeholder="Price - যেমন: 1850"><input id="upOld" type="number" placeholder="আগের দাম - যেমন: 2450">
+<button class="btn btn3" onclick="document.getElementById('fileInp').click()">📸 ছবি Select করুন</button><input type="file" id="fileInp" accept="image/*" multiple style="display:none" onchange="handleSelect(this)"><div class="prevWrap" id="prevWrap"></div><p id="upMsg" style="font-size:13px;color:#888"></p><p id="bgMsg" style="font-size:12px;color:#2e7d32;display:none"></p><button class="btn" id="upBtn" onclick="uploadAll()">⚡ INSTANT Upload করুন</button></div></div>
+<div id="tab-list" class="adminTab"><div class="box"><h3>🗂️ সব ছবি</h3><div id="adminList"></div></div></div>
+<div id="tab-cat" class="adminTab"><div class="box"><h3>📂 ক্যাটাগরি Add / Delete</h3><input id="catName" placeholder="ক্যাটাগরি নাম"><button class="btn btn3" onclick="addCategory()">+ ক্যাটাগরি যোগ করুন</button><div id="catList"></div></div></div>
+<div id="tab-set" class="adminTab">
+<div class="box"><h3>🐙 GitHub Settings</h3><input id="ghUser" placeholder="khorsheda974-collab"><input id="ghToken" type="password" placeholder="ghp_... token"><input id="ghRepo" placeholder="Borka"><button class="btn" onclick="saveGH()">💾 GitHub Connect করুন</button></div>
+<div class="box"><h3>💬 WhatsApp নম্বর</h3><input id="waNum" placeholder="01XXXXXXXXX"><button class="btn" style="background:#25D366" onclick="changeWA()">WhatsApp নম্বর পরিবর্তন করুন</button></div>
+<div class="box"><h3>⚠️ Danger Zone</h3><button class="btn" style="background:#ff5722" onclick="clearAll()">🔄 সব Clear করুন</button></div>
+</div>
+<button class="btn btn2" onclick="back()">দোকানে ফিরে যান</button>
+</div>
+<div id="light"><div class="lightTop"><span id="lightCount">1 / 1</span><button onclick="closeLight()">✕</button></div><div style="position:relative;flex:1;display:flex;align-items:center;justify-content:center"><img id="lightImg" src=""><button class="navBtn" id="prevBtn" onclick="navLight(-1)">‹</button><button class="navBtn" id="nextBtn" onclick="navLight(1)">›</button></div><div id="lightInfo"></div></div>
+<div class="chick" id="chick1">🐥<span>চিক চিক!</span></div>
+<div class="chick" id="chick2">🐤<span>ভয় পাইসি!</span></div>
+
+<script>
+// Jodi kono vul hoy, white screen na hoye niche dekhabe
+window.onerror=function(m){var d=document.getElementById('gallery'); if(d && d.innerHTML==''){d.innerHTML='<p style="padding:20px;text-align:center;color:red">Error: '+m+'<br>Page ta Refresh dao</p>';} };
+
+let settings={pass:'11221122',wa:'8801712345678',ghUser:'khorsheda974-collab',ghToken:'',ghRepo:'Borka'};
+try{let s=JSON.parse(localStorage.getItem('khoji_settings')); if(s) settings=s;}catch(e){}
+let cats=['বোরকা','আবায়া','হিজাব'];
+try{let rc=JSON.parse(localStorage.getItem('khoji_cats')); if(rc && rc.length) cats=rc.map(function(c){return typeof c==='string'?c:(c.name||'বোরকা');});}catch(e){}
+let products=[];
+try{
+ let raw=JSON.parse(localStorage.getItem('khoji_products'))||[];
+ if(!raw.length){products=[{img:'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800',cat:'আবায়া',body:'44',long:'54',price:1850,old:2450,active:true},{img:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800',cat:'বোরকা',body:'46',long:'56',price:2250,old:2950,active:true}];}
+ else{raw.forEach(function(p){if(p.img){products.push({img:p.img,cat:typeof p.cat==='string'?p.cat:'বোরকা',body:p.body||'44',long:p.long||'54',price:p.price||0,old:p.old||0,active:p.active!==false});}});}
+}catch(e){products=[{img:'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800',cat:'আবায়া',body:'44',long:'54',price:1850,old:2450,active:true}];}
+
+let selCat='সব', pending=[], lightList=[], lightIdx=0;
+function saveAll(){try{localStorage.setItem('khoji_settings',JSON.stringify(settings));localStorage.setItem('khoji_cats',JSON.stringify(cats));localStorage.setItem('khoji_products',JSON.stringify(products));}catch(e){}}
+function waLink(){return 'https://wa.me/'+settings.wa+'?text='+encodeURIComponent('আসসালামু আলাইকুম KHOJI! আমি ড্রেস নিতে চাই।');}
+function waLinkFor(p){return 'https://wa.me/'+settings.wa+'?text='+encodeURIComponent('আসসালামু আলাইকুম KHOJI! এই ড্রেসটা নিতে চাই\nCategory: '+p.cat+'\nBody: '+p.body+'\nLong: '+p.long+'\nPrice: ৳'+p.price);}
+function updateGH(){try{document.getElementById('ghStatus').innerText=settings.ghToken?'Connected ✅':'Not Connected ❌';document.getElementById('ghUser').value=settings.ghUser||'';document.getElementById('ghToken').value=settings.ghToken||'';document.getElementById('ghRepo').value=settings.ghRepo||'';}catch(e){}}
+function saveGH(){settings.ghUser=document.getElementById('ghUser').value.trim();settings.ghToken=document.getElementById('ghToken').value.trim();settings.ghRepo=document.getElementById('ghRepo').value.trim();saveAll();updateGH();alert(settings.ghToken?'✅ GitHub Connected!':'Token মুছে ফেলা হয়েছে');}
+function showTab(name){['upload','list','cat','set'].forEach(function(t){document.getElementById('tab-'+t).classList.toggle('show',t==name);document.getElementById('tb-'+t).classList.toggle('sel',t==name);});}
+function renderHome(){
+ try{
+ document.getElementById('waTop').href=waLink();document.getElementById('waBig').href=waLink();
+ let catHtml='<button class="catBtn '+(selCat=='সব'?'sel':'')+'" onclick="selCat=\'সব\';renderHome()">সবগুলো</button>';
+ cats.forEach(function(c){catHtml+='<button class="catBtn '+(selCat==c?'sel':'')+'" onclick="selCat=\''+c+'\';renderHome()">'+c+'</button>';});
+ document.getElementById('catBar').innerHTML=catHtml;
+ let list=[]; products.forEach(function(p,i){let np={img:p.img,cat:p.cat,body:p.body,long:p.long,price:p.price,old:p.old,active:p.active,_i:i}; if(p.active!==false && (selCat=='সব'||p.cat==selCat)) list.push(np);});
+ let g='';
+ if(list.length){list.forEach(function(p){g+='<div class="card"><img src="'+p.img+'" onclick="openLight('+p._i+')" loading="lazy" onerror="this.src=\'https://via.placeholder.com/400x500?text=KHOJI\'"><div class="cardInfo"><b>'+p.cat+'</b><span>Body: '+p.body+' | Long: '+p.long+'</span><span class="price">৳'+p.price+' '+(p.old?'<s style="color:#999;font-size:12px">৳'+p.old+'</s>':'')+'</span></div></div>';});}
+ else{g='<p style="grid-column:1/-1;text-align:center;padding:20px">এই ক্যাটাগরিতে এখনো কোনো Active ছবি নেই।</p>';}
+ document.getElementById('gallery').innerHTML=g;
+ document.getElementById('totalP').innerText=products.length;
+ let cl=''; cats.forEach(function(c,i){cl+='<div style="display:flex;justify-content:space-between;background:#fff8f5;padding:8px;border-radius:10px;margin:5px 0"><span>'+c+'</span><button onclick="delCat('+i+')" style="background:red;color:#fff;border:none;padding:5px 10px;border-radius:8px">মুছুন</button></div>';});
+ document.getElementById('catList').innerHTML=cl;
+ let up=''; cats.forEach(function(c){up+='<option>'+c+'</option>';}); document.getElementById('upCat').innerHTML=up;
+ let al=''; products.forEach(function(p,i){al+='<div class="adminItem"><img src="'+p.img+'" loading="lazy" onerror="this.src=\'https://via.placeholder.com/60\'"><div style="flex:1"><b>'+p.cat+'</b><br><span style="font-size:12px">Body '+p.body+' | Long '+p.long+' | ৳'+p.price+' | '+(p.active!==false?'🟢 Active':'🔴 Inactive')+'</span></div><button onclick="toggleActive('+i+')" style="background:'+(p.active!==false?'#2e7d32':'#999')+';color:#fff;border:none;padding:6px 10px;border-radius:8px">'+(p.active!==false?'Active':'Inactive')+'</button><button onclick="delProd('+i+')" style="background:red;color:#fff;border:none;padding:6px 10px;border-radius:8px">🗑️</button></div>';});
+ document.getElementById('adminList').innerHTML=al;
+ }catch(e){document.getElementById('gallery').innerHTML='<p style="padding:20px">Loading... Refresh dao</p>';}
+}
+function showLogin(){document.getElementById('shop').style.display='none';document.getElementById('loginBox').style.display='block';}
+function back(){document.getElementById('shop').style.display='block';document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='none';renderHome();}
+function checkPass(){if(document.getElementById('pass').value==settings.pass){document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='block';document.getElementById('waNum').value=settings.wa;updateGH();renderHome();showTab('upload');}else alert('❌ ভুল পাসওয়ার্ড!');}
+function addCategory(){let n=document.getElementById('catName').value.trim();if(!n)return alert('ক্যাটাগরি নাম দিন');cats.push(n);saveAll();document.getElementById('catName').value='';renderHome();alert('✅ ক্যাটাগরি যোগ হয়েছে');}
+function delCat(i){if(confirm('এই ক্যাটাগরি মুছবেন?')){cats.splice(i,1);saveAll();renderHome();}}
+function toggleActive(i){products[i].active=products[i].active===false?true:false;saveAll();renderHome();}
+function delProd(i){if(confirm('এই ছবি একদম মুছে ফেলবেন?')){products.splice(i,1);saveAll();renderHome();}}
+function clearAll(){let p=prompt('⚠️ সব Delete করতে চান?\nPassword দিন:');if(p===null) return;if(p!==settings.pass){alert('❌ ভুল Password!');return;}if(!confirm('সত্যিই সব মুছবেন?')) return;localStorage.clear(); location.reload();}
+function changeWA(){let w=document.getElementById('waNum').value.trim();if(!w)return alert('নম্বর দিন');settings.wa=w.replace(/^0/,'880');saveAll();renderHome();alert('✅ WhatsApp নম্বর পরিবর্তন হয়েছে');}
+function handleSelect(inp){
+ let files=[]; for(let k=0;k<inp.files.length;k++) files.push(inp.files[k]);
+ document.getElementById('upMsg').innerText='⏳ Pic choto kora hocche...';
+ Promise.all(files.map(function(f){return resizeImage(f);})).then(function(done){done.forEach(function(r){pending.push({url:r,base64:r.split(',')[1]});});renderPending();inp.value='';});
+}
+function resizeImage(file){return new Promise(function(res){let reader=new FileReader();reader.onload=function(e){let img=new Image();img.onload=function(){let max=1000,w=img.width,h=img.height;if(w>max||h>max){if(w>h){h=h*max/w;w=max;}else{w=w*max/h;h=max;}}let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);res(c.toDataURL('image/jpeg',0.72));};img.src=e.target.result;};reader.readAsDataURL(file);});}
+function renderPending(){let h=''; pending.forEach(function(p,i){h+='<div class="prevItem"><img src="'+p.url+'"><button onclick="pending.splice('+i+',1);renderPending()">✕</button></div>';});document.getElementById('prevWrap').innerHTML=h;document.getElementById('upMsg').innerText=pending.length?pending.length+' টা ছবি Ready':'';}
+function uploadAll(){
+ if(!pending.length)return alert('আগে ছবি Select করুন');
+ let cat=document.getElementById('upCat').value,body=document.getElementById('upBody').value||'44',long=document.getElementById('upLong').value||'54',price=+document.getElementById('upPrice').value||0,old=+document.getElementById('upOld').value||0;
+ if(!price)return alert('Price দিন');
+ let total=pending.length;let toUpload=[]; pending.forEach(function(p){toUpload.push(p);});
+ toUpload.forEach(function(p){products.unshift({img:p.url,cat:cat,body:body,long:long,price:price,old:old,active:true});});
+ saveAll();pending=[];renderPending();renderHome();
+ document.getElementById('upMsg').innerText='✅ '+total+' ta Upload hoye gese!';
+ document.getElementById('bgMsg').style.display='block';document.getElementById('bgMsg').innerText='☁️ GitHub e pichon theke jacche...';
+ alert('✅ '+total+' ta pic Upload hoye gese!'); showTab('list');
+ if(settings.ghToken && settings.ghUser && settings.ghRepo){
+  let idx=0;let bgTimer=setInterval(function(){
+   if(idx>=toUpload.length){clearInterval(bgTimer);document.getElementById('bgMsg').innerText='✅ GitHub e sob joma hoye gese!';return;}
+   let p=toUpload[idx];document.getElementById('bgMsg').innerText='☁️ GitHub e jacche... '+(idx+1)+' / '+total;
+   fetch('https://api.github.com/repos/'+settings.ghUser+'/'+settings.ghRepo+'/contents/images/'+Date.now()+'-'+Math.floor(Math.random()*999999)+'.jpg',{method:'PUT',headers:{'Authorization':'token '+settings.ghToken,'Content-Type':'application/json'},body:JSON.stringify({message:'Upload',content:p.base64})}).then(function(r){return r.json();}).then(function(data){if(data.content && data.content.download_url){let fi=-1; for(let k=0;k<products.length;k++){if(products[k].img===p.url){fi=k;break;}} if(fi>=0){products[fi].img=data.content.download_url;saveAll();renderHome();}}}).catch(function(e){});
+   idx++;
+  },1200);
+ }
+}
+function openLight(realIdx){lightList=[]; products.forEach(function(p,i){let np={img:p.img,cat:p.cat,body:p.body,long:p.long,price:p.price,old:p.old,active:p.active,_i:i}; if(p.active!==false&&(selCat=='সব'||p.cat==selCat)) lightList.push(np);});lightIdx=0; for(let k=0;k<lightList.length;k++){if(lightList[k]._i==realIdx){lightIdx=k;break;}} showLight();}
+function showLight(){let p=lightList[lightIdx];document.getElementById('light').style.display='flex';document.getElementById('lightImg').src=p.img;document.getElementById('lightCount').innerText=(lightIdx+1)+' / '+lightList.length;document.getElementById('lightInfo').innerHTML='<b>'+p.cat+'</b><br><span style="font-size:13px;color:#666">Body: '+p.body+' | Long: '+p.long+'</span><div style="color:#c2185b;font-weight:800;font-size:18px;margin-top:4px">৳'+p.price+' '+(p.old?'<s style="color:#999;font-size:13px">৳'+p.old+'</s>':'')+'</div><a href="'+waLinkFor(p)+'" target="_blank" style="display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;margin-top:8px">💬 WhatsApp এ যোগাযোগ করুন</a>';}
+function navLight(d){lightIdx=(lightIdx+d+lightList.length)%lightList.length;showLight();}
+function closeLight(){document.getElementById('light').style.display='none';}
+let sx=0;document.getElementById('lightImg').addEventListener('touchstart',function(e){sx=e.touches[0].clientX;});document.getElementById('lightImg').addEventListener('touchend',function(e){let dx=e.changedTouches[0].clientX-sx;if(dx<-50)navLight(1);if(dx>50)navLight(-1);});
+
+// MURGI - alada try/catch e, vul holeo shop cholbe
+try{
+ let audioCtx=null;
+ function playChickSound(loud){
+  try{
+   if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+   if(audioCtx.state==='suspended') audioCtx.resume();
+   let t=audioCtx.currentTime; let count=loud?5:3;
+   for(let i=0;i<count;i++){let off=i*0.13;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='square';o.frequency.setValueAtTime(2400+Math.random()*400,t+off);o.frequency.exponentialRampToValueAtTime(3400,t+off+0.07);g.gain.setValueAtTime(loud?0.12:0.07,t+off);g.gain.exponentialRampToValueAtTime(0.001,t+off+0.11);o.connect(g);g.connect(audioCtx.destination);o.start(t+off);o.stop(t+off+0.12);}
+  }catch(e){}
+ }
+ function showBubble(el,txt){let s=el.querySelector('span');s.innerText=txt;s.style.display='block';setTimeout(function(){s.style.display='none';},1000);}
+ let chicks=[
+  {el:document.getElementById('chick1'),x:20,y:window.innerHeight-80,vx:0.7,vy:-0.4,speed:0.7,runUntil:0},
+  {el:document.getElementById('chick2'),x:window.innerWidth-50,y:window.innerHeight*0.5,vx:-0.6,vy:0.5,speed:0.6,runUntil:0}
+ ];
+ function updateChicks(){
+  let W=window.innerWidth,H=window.innerHeight;
+  chicks.forEach(function(c){
+   if(Math.random()<0.015){let a=Math.random()*Math.PI*2;c.vx=Math.cos(a)*c.speed;c.vy=Math.sin(a)*c.speed;}
+   let isRunning=Date.now()<c.runUntil; let sp=isRunning?3.2:c.speed; let len=Math.hypot(c.vx,c.vy)||1;
+   c.x+=c.vx/len*sp*1.8; c.y+=c.vy/len*sp*1.8;
+   if(c.x<0){c.x=0;c.vx=Math.abs(c.vx);} if(c.x>W-30){c.x=W-30;c.vx=-Math.abs(c.vx);}
+   if(c.y<60){c.y=60;c.vy=Math.abs(c.vy);} if(c.y>H-35){c.y=H-35;c.vy=-Math.abs(c.vy);}
+   c.el.style.left=c.x+'px'; c.el.style.top=c.y+'px'; c.el.style.transform='scaleX('+(c.vx>=0?1:-1)+')';
+  });
+  requestAnimationFrame(updateChicks);
+ }
+ updateChicks();
+ chicks.forEach(function(c){
+  function flee(tx,ty){
+   let dx=c.x+12-tx, dy=c.y+12-ty; let len=Math.hypot(dx,dy)||1;
+   if(len<5){dx=Math.random()-0.5;dy=Math.random()-0.5;len=Math.hypot(dx,dy)||1;}
+   c.vx=dx/len; c.vy=dy/len; c.runUntil=Date.now()+900;
+   playChickSound(true);
+   let msgs=['ভয় পাইসি!','দৌড়! দৌড়!','চিক চিক!','ধরতে পারবা না!'];
+   showBubble(c.el,msgs[Math.floor(Math.random()*msgs.length)]);
+  }
+  c.el.addEventListener('touchstart',function(e){e.stopPropagation(); flee(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+  c.el.addEventListener('click',function(e){e.stopPropagation(); flee(e.clientX,e.clientY);});
+ });
+ setInterval(function(){if(Math.random()>0.5){let c=chicks[Math.floor(Math.random()*chicks.length)]; playChickSound(false); showBubble(c.el,'চিক চিক!');}},5000);
+}catch(e){console.log('Chick off',e);}
+
+renderHome();
+</script>
+</body>
+</html>
