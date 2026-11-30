@@ -66,10 +66,10 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 </div>
 <div class="box"><h3>⚙️ BOX 2 - সেটিংস + GitHub</h3>
 <h4>🐙 GitHub Settings - Pic এখানে জমা হবে</h4>
-<label>GitHub Username</label><input id="ghUser" placeholder="JAHANARA-12">
+<label>GitHub Username</label><input id="ghUser" placeholder="khorsheda974-collab">
 <label>GitHub Token (ghp_...)</label><input id="ghToken" type="password" placeholder="ghp_... token paste করুন">
-<label>Repo Name</label><input id="ghRepo" placeholder="khoji-fashion-house">
-<button class="btn" onclick="saveGH()">💾 GitHub Connect করুন</button><p id="ghMsg" style="font-size:13px;color:#888;margin-top:6px">Token দিলে pic GitHub এ যাবে, না দিলে ফোনে থাকবে। Pic auto choto hoye jabe, quality valo thakbe।</p>
+<label>Repo Name</label><input id="ghRepo" placeholder="Borka">
+<button class="btn" onclick="saveGH()">💾 GitHub Connect করুন</button><p style="font-size:13px;color:#888;margin-top:6px">Token দিলে pic GitHub এ যাবে, না দিলে ফোনে থাকবে। Pic auto choto hoye jabe, quality valo thakbe।</p>
 <hr style="margin:14px 0">
 <h4>🔑 পাসওয়ার্ড পরিবর্তন</h4><input id="newPass" placeholder="নতুন পাসওয়ার্ড"><button class="btn btn2" onclick="changePass()">পাসওয়ার্ড পরিবর্তন করুন</button>
 <h4 style="margin-top:14px">💬 WhatsApp নম্বর</h4><input id="waNum" placeholder="01XXXXXXXXX"><button class="btn" style="background:#25D366" onclick="changeWA()">WhatsApp নম্বর পরিবর্তন করুন</button>
@@ -77,7 +77,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 </div><button class="btn btn2" onclick="back()" style="margin-top:14px">দোকানে ফিরে যান</button>
 </div>
 <script>
-let settings=JSON.parse(localStorage.getItem('khoji_settings'))||{pass:'11221122',wa:'8801712345678',ghUser:'JAHANARA-12',ghToken:'',ghRepo:'khoji-fashion-house'};
+let settings=JSON.parse(localStorage.getItem('khoji_settings'))||{pass:'11221122',wa:'8801712345678',ghUser:'khorsheda974-collab',ghToken:'',ghRepo:'Borka'};
 let cats=JSON.parse(localStorage.getItem('khoji_cats'))||[{name:'বোরকা',emoji:'🧕'},{name:'আবায়া',emoji:'👗'},{name:'হিজাব',emoji:'🧣'}];
 let products=JSON.parse(localStorage.getItem('khoji_products'))||[
 {name:'প্রিমিয়াম ডাবল লেয়ার আবায়া',cat:'আবায়া',price:1850,old:2450,active:true,sizes:['S','M','L','XL'],colours:[{name:'Kalo',hex:'#111',imgs:['https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600']}]},
