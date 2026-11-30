@@ -77,11 +77,8 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;ma
 <div id="light"><div class="lightTop"><span id="lightCount">1 / 1</span><button onclick="closeLight()">✕</button></div><div style="position:relative;flex:1;display:flex;align-items:center;justify-content:center"><img id="lightImg" src=""><button class="navBtn" id="prevBtn" onclick="navLight(-1)">‹</button><button class="navBtn" id="nextBtn" onclick="navLight(1)">›</button></div><div id="lightInfo"></div></div>
 <div class="chick" id="chick1">🐥<span>চিক চিক!</span></div>
 <div class="chick" id="chick2">🐤<span>ভয় পাইসি!</span></div>
-
 <script>
-// Jodi kono vul hoy, white screen na hoye niche dekhabe
 window.onerror=function(m){var d=document.getElementById('gallery'); if(d && d.innerHTML==''){d.innerHTML='<p style="padding:20px;text-align:center;color:red">Error: '+m+'<br>Page ta Refresh dao</p>';} };
-
 let settings={pass:'11221122',wa:'8801712345678',ghUser:'khorsheda974-collab',ghToken:'',ghRepo:'Borka'};
 try{let s=JSON.parse(localStorage.getItem('khoji_settings')); if(s) settings=s;}catch(e){}
 let cats=['বোরকা','আবায়া','হিজাব'];
@@ -92,8 +89,7 @@ try{
  if(!raw.length){products=[{img:'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800',cat:'আবায়া',body:'44',long:'54',price:1850,old:2450,active:true},{img:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800',cat:'বোরকা',body:'46',long:'56',price:2250,old:2950,active:true}];}
  else{raw.forEach(function(p){if(p.img){products.push({img:p.img,cat:typeof p.cat==='string'?p.cat:'বোরকা',body:p.body||'44',long:p.long||'54',price:p.price||0,old:p.old||0,active:p.active!==false});}});}
 }catch(e){products=[{img:'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800',cat:'আবায়া',body:'44',long:'54',price:1850,old:2450,active:true}];}
-
-let selCat='সব', pending=[], lightList=[], lightIdx=0;
+let selCat='সব', pending=[], lightList=[], lightIdx=0, lightOpen=false, adminOpen=false;
 function saveAll(){try{localStorage.setItem('khoji_settings',JSON.stringify(settings));localStorage.setItem('khoji_cats',JSON.stringify(cats));localStorage.setItem('khoji_products',JSON.stringify(products));}catch(e){}}
 function waLink(){return 'https://wa.me/'+settings.wa+'?text='+encodeURIComponent('আসসালামু আলাইকুম KHOJI! আমি ড্রেস নিতে চাই।');}
 function waLinkFor(p){return 'https://wa.me/'+settings.wa+'?text='+encodeURIComponent('আসসালামু আলাইকুম KHOJI! এই ড্রেসটা নিতে চাই\nCategory: '+p.cat+'\nBody: '+p.body+'\nLong: '+p.long+'\nPrice: ৳'+p.price);}
@@ -117,10 +113,19 @@ function renderHome(){
  let up=''; cats.forEach(function(c){up+='<option>'+c+'</option>';}); document.getElementById('upCat').innerHTML=up;
  let al=''; products.forEach(function(p,i){al+='<div class="adminItem"><img src="'+p.img+'" loading="lazy" onerror="this.src=\'https://via.placeholder.com/60\'"><div style="flex:1"><b>'+p.cat+'</b><br><span style="font-size:12px">Body '+p.body+' | Long '+p.long+' | ৳'+p.price+' | '+(p.active!==false?'🟢 Active':'🔴 Inactive')+'</span></div><button onclick="toggleActive('+i+')" style="background:'+(p.active!==false?'#2e7d32':'#999')+';color:#fff;border:none;padding:6px 10px;border-radius:8px">'+(p.active!==false?'Active':'Inactive')+'</button><button onclick="delProd('+i+')" style="background:red;color:#fff;border:none;padding:6px 10px;border-radius:8px">🗑️</button></div>';});
  document.getElementById('adminList').innerHTML=al;
- }catch(e){document.getElementById('gallery').innerHTML='<p style="padding:20px">Loading... Refresh dao</p>';}
+ }catch(e){}
 }
-function showLogin(){document.getElementById('shop').style.display='none';document.getElementById('loginBox').style.display='block';}
-function back(){document.getElementById('shop').style.display='block';document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='none';renderHome();}
+function showLogin(){
+ document.getElementById('shop').style.display='none';document.getElementById('loginBox').style.display='block';
+ try{history.pushState({page:'login'},'',' #login');}catch(e){}
+ adminOpen=true;
+}
+function back(){
+ document.getElementById('shop').style.display='block';document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='none';
+ adminOpen=false;
+ if(window.history.state && window.history.state.page){try{history.back();}catch(e){}}
+ renderHome();
+}
 function checkPass(){if(document.getElementById('pass').value==settings.pass){document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='block';document.getElementById('waNum').value=settings.wa;updateGH();renderHome();showTab('upload');}else alert('❌ ভুল পাসওয়ার্ড!');}
 function addCategory(){let n=document.getElementById('catName').value.trim();if(!n)return alert('ক্যাটাগরি নাম দিন');cats.push(n);saveAll();document.getElementById('catName').value='';renderHome();alert('✅ ক্যাটাগরি যোগ হয়েছে');}
 function delCat(i){if(confirm('এই ক্যাটাগরি মুছবেন?')){cats.splice(i,1);saveAll();renderHome();}}
@@ -154,13 +159,43 @@ function uploadAll(){
   },1200);
  }
 }
-function openLight(realIdx){lightList=[]; products.forEach(function(p,i){let np={img:p.img,cat:p.cat,body:p.body,long:p.long,price:p.price,old:p.old,active:p.active,_i:i}; if(p.active!==false&&(selCat=='সব'||p.cat==selCat)) lightList.push(np);});lightIdx=0; for(let k=0;k<lightList.length;k++){if(lightList[k]._i==realIdx){lightIdx=k;break;}} showLight();}
+// ===== BACK BUTTON FIX - Pic khola thakle Back e Home e asbe =====
+function openLight(realIdx){
+ lightList=[]; products.forEach(function(p,i){let np={img:p.img,cat:p.cat,body:p.body,long:p.long,price:p.price,old:p.old,active:p.active,_i:i}; if(p.active!==false&&(selCat=='সব'||p.cat==selCat)) lightList.push(np);});
+ lightIdx=0; for(let k=0;k<lightList.length;k++){if(lightList[k]._i==realIdx){lightIdx=k;break;}}
+ showLight();
+ // Back button er jonno ekta notun step jog korlam
+ if(!lightOpen){try{history.pushState({page:'pic'},'','#pic');}catch(e){}}
+ lightOpen=true;
+}
 function showLight(){let p=lightList[lightIdx];document.getElementById('light').style.display='flex';document.getElementById('lightImg').src=p.img;document.getElementById('lightCount').innerText=(lightIdx+1)+' / '+lightList.length;document.getElementById('lightInfo').innerHTML='<b>'+p.cat+'</b><br><span style="font-size:13px;color:#666">Body: '+p.body+' | Long: '+p.long+'</span><div style="color:#c2185b;font-weight:800;font-size:18px;margin-top:4px">৳'+p.price+' '+(p.old?'<s style="color:#999;font-size:13px">৳'+p.old+'</s>':'')+'</div><a href="'+waLinkFor(p)+'" target="_blank" style="display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;margin-top:8px">💬 WhatsApp এ যোগাযোগ করুন</a>';}
 function navLight(d){lightIdx=(lightIdx+d+lightList.length)%lightList.length;showLight();}
-function closeLight(){document.getElementById('light').style.display='none';}
+function closeLight(){
+ let wasOpen=lightOpen;
+ document.getElementById('light').style.display='none';
+ lightOpen=false;
+ // Jodi Back button diye na, ✕ diye bondho kore, tahole history tao pichone nibo
+ if(wasOpen && window.history.state && window.history.state.page==='pic'){try{history.back();}catch(e){}}
+}
+// Mobile Back button chaple ki hobe - eita main fix
+window.addEventListener('popstate',function(e){
+ // Pic khola thakle sudhu pic bondho korbo, website theke ber hobo na
+ if(lightOpen){
+  document.getElementById('light').style.display='none';
+  lightOpen=false;
+  return;
+ }
+ // Admin / Login khola thakle Home e anbo
+ if(adminOpen){
+  document.getElementById('shop').style.display='block';
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('adminPage').style.display='none';
+  adminOpen=false;
+  renderHome();
+  return;
+ }
+});
 let sx=0;document.getElementById('lightImg').addEventListener('touchstart',function(e){sx=e.touches[0].clientX;});document.getElementById('lightImg').addEventListener('touchend',function(e){let dx=e.changedTouches[0].clientX-sx;if(dx<-50)navLight(1);if(dx>50)navLight(-1);});
-
-// MURGI - alada try/catch e, vul holeo shop cholbe
 try{
  let audioCtx=null;
  function playChickSound(loud){
@@ -202,8 +237,7 @@ try{
   c.el.addEventListener('click',function(e){e.stopPropagation(); flee(e.clientX,e.clientY);});
  });
  setInterval(function(){if(Math.random()>0.5){let c=chicks[Math.floor(Math.random()*chicks.length)]; playChickSound(false); showBubble(c.el,'চিক চিক!');}},5000);
-}catch(e){console.log('Chick off',e);}
-
+}catch(e){}
 renderHome();
 </script>
 </body>
