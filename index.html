@@ -2,156 +2,132 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KHOJI - Premium Modest Fashion</title>
+<title>KHOJI - Borka Gallery</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
-body{background:#fffaf7}
-header{position:sticky;top:0;z-index:99;background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-.logo{font-size:26px;font-weight:900;letter-spacing:3px}.logo span{color:#c2185b}
-.waBtn{background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:700;font-size:13px}
-.hero{text-align:center;padding:20px 12px}.hero h1{font-size:27px;line-height:1.35}.hero h1 span{color:#c2185b}.hero p{color:#888;font-size:13px;margin-top:6px}
-.secTitle{padding:6px 16px;font-size:17px;font-weight:800}
-.railWrap{background:linear-gradient(#fff,#fff0f3);margin:10px;border-radius:20px;padding:8px 8px 2px;box-shadow:0 10px 30px rgba(0,0,0,.07);overflow:hidden}
-.rod{height:8px;background:#222;border-radius:10px;margin:22px 8px 0;position:relative}.rod:before,.rod:after{content:"";position:absolute;width:8px;height:28px;background:#222;top:-22px}.rod:before{left:10px}.rod:after{right:10px}
-.rail{display:flex;gap:10px;overflow-x:auto;padding:10px 4px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
-.catItem,.item{flex:0 0 140px;text-align:center;cursor:pointer;transform-origin:top center;animation:sway 3.2s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
-.hanger{width:34px;height:18px;border:2.5px solid #999;border-bottom:none;border-radius:20px 20px 0 0;margin:0 auto}.hanger i{display:block;width:2px;height:8px;background:#999;margin:-8px auto 0}
-.catBox{height:120px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;box-shadow:0 8px 18px rgba(0,0,0,.15);font-size:14px}.catBox span{font-size:30px}
-.cloth{width:100%;height:200px;border-radius:12px 12px 16px 16px;box-shadow:0 8px 18px rgba(0,0,0,.15);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#fff;font-size:11px;font-weight:700}
-.cloth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cloth span{position:relative;z-index:2;background:rgba(0,0,0,.5);padding:3px 8px;border-radius:20px}
-.item p{font-size:12px;margin-top:8px;font-weight:700;line-height:1.4}.item small{color:#c2185b;font-weight:800}
-.catActive{outline:3px solid #c2185b;outline-offset:2px}
-#detail{display:none;background:#fff;margin:12px;border-radius:20px;padding:16px;box-shadow:0 12px 35px rgba(0,0,0,.12)}
-#detail>img{width:100%;height:340px;object-fit:cover;border-radius:16px;cursor:zoom-in}
-.price{color:#c2185b;font-size:22px;font-weight:900}.price s{color:#999;font-size:15px}
-.label{font-size:13px;color:#777;margin:12px 0 6px;font-weight:700}
-.colorBtn{padding:9px 14px;border:2px solid #ddd;border-radius:20px;background:#fff;font-weight:700;margin:0 6px 6px 0}.colorBtn.sel{border-color:#c2185b;background:#fff0f3;color:#c2185b}
-.sizes{display:flex;gap:8px;flex-wrap:wrap}.size{padding:9px 14px;border:1px solid #ddd;border-radius:10px;background:#fff;font-weight:700}.size.sel{background:#111;color:#fff}
-.btn{width:100%;background:#c2185b;color:#fff;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:800;margin-top:6px}.btn2{background:#111}.btn3{background:#fff;color:#c2185b;border:2px dashed #c2185b}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0;background:#fff}
-.grid{padding:12px;display:grid;gap:14px}.card{background:#fff;padding:14px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
-.adminLink{text-align:center;color:#aaa;font-size:13px;padding:18px}
-#adminPage,#loginBox{display:none}
-#adminPage{padding:14px}
-.adminGrid{display:grid;gap:14px}
-.box{background:#fff;padding:16px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
-.colBox{background:#fff8f5;border:1px solid #ffd1dc;border-radius:14px;padding:12px;margin:10px 0}
-.preview{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.preview img{width:60px;height:60px;object-fit:cover;border-radius:10px;border:2px solid #c2185b}
-.toggleOn{background:#2e7d32;color:#fff;border:none;padding:5px 10px;border-radius:8px;font-weight:700}.toggleOff{background:#999;color:#fff;border:none;padding:5px 10px;border-radius:8px;font-weight:700}
-.ssBox{background:#fff0f3;border:2px dashed #c2185b;border-radius:14px;padding:12px;text-align:center;margin-top:12px;font-size:14px;line-height:1.8}
+body{background:#fffaf7;padding-bottom:90px}
+header{position:sticky;top:0;z-index:50;background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.logo{font-size:26px;font-weight:900;letter-spacing:2px}.logo span{color:#c2185b}
+.waTop{background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:700;font-size:13px}
+.hero{text-align:center;padding:18px 12px}.hero h1{font-size:26px;line-height:1.4}.hero h1 span{color:#c2185b}.hero p{color:#888;font-size:13px;margin-top:5px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px}
+.catBtn{padding:10px 18px;border:2px solid #eee;background:#fff;border-radius:25px;font-weight:700;cursor:pointer}
+.catBtn.sel{background:#c2185b;color:#fff;border-color:#c2185b}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+@media(min-width:600px){.gallery{grid-template-columns:1fr 1fr 1fr 1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.card img{width:100%;height:260px;object-fit:cover;display:block;cursor:pointer}
+.cardInfo{padding:10px}.cardInfo b{font-size:14px;line-height:1.4;display:block}.cardInfo span{font-size:12px;color:#666;line-height:1.6;display:block}
+.price{color:#c2185b!important;font-size:16px!important;font-weight:800!important}
+.waBtn{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;padding:10px;border-radius:10px;font-weight:700;margin-top:8px;font-size:13px}
+.adminLink{text-align:center;color:#aaa;font-size:13px;padding:16px;cursor:pointer}
+#adminPage,#loginBox{display:none;padding:14px}
+.box{background:#fff;padding:16px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.06);margin-bottom:14px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0;background:#fff}
+.btn{width:100%;background:#c2185b;color:#fff;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:800;margin-top:6px}
+.btn2{background:#111}.btn3{background:#fff;color:#c2185b;border:2px dashed #c2185b}
+.prevWrap{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.prevItem{position:relative;width:78px;height:78px}.prevItem img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:2px solid #c2185b}
+.prevItem button{position:absolute;top:-6px;right:-6px;background:red;color:#fff;border:none;width:22px;height:22px;border-radius:50%;font-weight:800;cursor:pointer}
+.adminItem{display:flex;gap:10px;background:#fff8f5;padding:10px;border-radius:12px;margin:8px 0;align-items:center}.adminItem img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+#light{position:fixed;inset:0;background:#000;z-index:100;display:none;flex-direction:column}
+#lightImg{flex:1;width:100%;object-fit:contain;background:#000}
+#lightInfo{background:#fff;padding:12px 14px 18px;border-radius:18px 18px 0 0}
+.lightTop{display:flex;justify-content:space-between;align-items:center;padding:12px;color:#fff}.lightTop button{background:rgba(255,255,255,.2);color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:18px}
+.navBtn{position:absolute;top:45%;background:rgba(255,255,255,.9);border:none;width:44px;height:44px;border-radius:50%;font-size:22px;font-weight:800}
+#prevBtn{left:10px}#nextBtn{right:10px}
+.chick{position:fixed;bottom:8px;z-index:90;font-size:38px;cursor:pointer;user-select:none}
+#chick1{animation:walk1 18s linear infinite}#chick2{animation:walk2 23s linear infinite;animation-delay:3s}
+@keyframes walk1{0%{left:-50px;transform:scaleX(1)}45%{left:calc(100% - 50px);transform:scaleX(1)}50%{transform:scaleX(-1)}95%{left:-50px;transform:scaleX(-1)}100%{left:-50px;transform:scaleX(1)}}
+@keyframes walk2{0%{left:calc(100% - 40px);transform:scaleX(-1)}45%{left:-50px;transform:scaleX(-1)}50%{transform:scaleX(1)}95%{left:calc(100% - 40px);transform:scaleX(1)}100%{left:calc(100% - 40px);transform:scaleX(-1)}}
+.chick span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:#fff;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:800;white-space:nowrap;display:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
-<header><div class="logo">KHOJI<span>.</span></div><a id="waTop" class="waBtn" href="#" target="_blank">WhatsApp</a></header>
+<header><div class="logo">KHOJI<span>.</span></div><a id="waTop" class="waTop" href="#" target="_blank">WhatsApp</a></header>
 <div id="shop">
-<div class="hero"><h1>আমাদের <span>ওয়ারড্রোব</span> থেকে<br>আপনার পছন্দেরটি বেছে নিন</h1><p>পছন্দ হলে Screenshot নিন • WhatsApp এ পাঠিয়ে দিন</p></div>
-<div class="secTitle">📂 ক্যাটাগরি</div>
-<div class="railWrap"><div class="rod"></div><div class="rail" id="catRail"></div></div>
-<div class="secTitle" id="prodTitle">✨ সব প্রোডাক্ট</div>
-<div class="railWrap"><div class="rod"></div><div class="rail" id="rail"></div><p style="text-align:center;font-size:12px;color:#888;padding:4px">👆 যেকোনো ড্রেসে ক্লিক করুন</p></div>
-<div id="detail"></div>
-<div class="grid"><div class="card"><h3>⭐ কেন KHOJI?</h3><p style="font-size:14px;line-height:1.9;margin-top:6px">✔ প্রিমিয়াম ফেব্রিক্স ও পারফেক্ট ফিটিং<br>✔ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি<br>✔ সাইজ না মিললে সহজ এক্সচেঞ্জ<br>✔ পছন্দ হলে Screenshot নিয়ে WhatsApp করুন</p><a id="waMid" class="btn" style="display:block;text-align:center;text-decoration:none;background:#25D366" href="#" target="_blank">💬 WhatsApp এ যোগাযোগ করুন</a></div></div>
+<div class="hero"><h1>আমাদের <span>ওয়ারড্রোব</span> থেকে<br>আপনার পছন্দেরটি বেছে নিন</h1><p>ছবিতে ক্লিক করলে বড় হবে • পছন্দ হলে WhatsApp করুন</p></div>
+<div class="cats" id="catBar"></div>
+<div class="gallery" id="gallery"></div>
 <p class="adminLink" onclick="showLogin()">Admin Login</p>
 </div>
 <div id="loginBox"><div style="max-width:360px;margin:50px auto;background:#fff;padding:24px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1)"><h2>🔒 অ্যাডমিন প্যানেল</h2><input type="password" id="pass" placeholder="পাসওয়ার্ড দিন"><button class="btn" onclick="checkPass()">প্রবেশ করুন</button><p onclick="back()" style="margin-top:12px;color:#c2185b">← দোকানে ফিরে যান</p></div></div>
 <div id="adminPage">
-<h2>👋 স্বাগতম অ্যাডমিন</h2><p>মোট প্রোডাক্ট: <b id="totalP">0</b> | GitHub: <b id="ghStatus">Not Connected ❌</b></p>
-<div class="adminGrid">
-<div class="box"><h3>📦 BOX 1 - ক্যাটাগরি ও প্রোডাক্ট</h3>
-<h4 style="margin-top:12px">📂 ক্যাটাগরি যোগ করুন</h4><input id="catName" placeholder="ক্যাটাগরি নাম - যেমন: বোরকা / আবায়া"><button class="btn btn3" onclick="addCategory()">+ ক্যাটাগরি যোগ করুন</button><div id="catList"></div><hr style="margin:14px 0">
-<h4>➕ প্রোডাক্ট যোগ করুন</h4><input id="pName" placeholder="প্রোডাক্ট নাম"><select id="pCat"></select><input id="pPrice" type="number" placeholder="দাম - যেমন: 1850"><input id="pOld" type="number" placeholder="আগের দাম - যেমন: 2450"><input id="pSizes" placeholder="সাইজ - যেমন: S, M, L, XL, XXL">
-<h4 style="margin-top:10px">🎨 Colour যোগ করুন</h4><div id="colorList"></div><button class="btn btn3" onclick="addColorBox()">+ আরো Colour Add করুন</button><button class="btn" onclick="addProduct()">✅ প্রোডাক্ট সংরক্ষণ করুন</button>
-<h4 style="margin-top:14px">🗂️ সব প্রোডাক্ট - Active / Inactive / Delete</h4><div id="prodList"></div>
+<h2>👋 স্বাগতম অ্যাডমিন</h2><p>মোট ছবি: <b id="totalP">0</b> | GitHub: <b id="ghStatus">Not Connected ❌</b></p>
+<div class="box"><h3>📂 ক্যাটাগরি Add / Delete</h3><input id="catName" placeholder="ক্যাটাগরি নাম - যেমন: বোরকা / আবায়া"><button class="btn btn3" onclick="addCategory()">+ ক্যাটাগরি যোগ করুন</button><div id="catList"></div></div>
+<div class="box"><h3>📸 একসাথে অনেক ছবি Upload</h3><p style="font-size:13px;color:#666">১. নিচে Common Details দিন - এটা এই Batch এর সব ছবির নিচে চলে যাবে<br>২. ছবি Select করুন - ভুল ছবি হলে ❌ দিয়ে কেটে দিন, তারপর Upload করুন</p>
+<select id="upCat"></select><input id="upBody" placeholder="Body - যেমন: 44 / 46 / Free Size"><input id="upLong" placeholder="Long - যেমন: 52 / 54 / 56"><input id="upPrice" type="number" placeholder="Price - যেমন: 1850"><input id="upOld" type="number" placeholder="আগের দাম - যেমন: 2450 (না থাকলে খালি রাখুন)">
+<button class="btn btn3" onclick="document.getElementById('fileInp').click()">📸 ছবি Select করুন - একসাথে 10 টা / 20 টা যাবে</button><input type="file" id="fileInp" accept="image/*" multiple style="display:none" onchange="handleSelect(this)"><div class="prevWrap" id="prevWrap"></div><p id="upMsg" style="font-size:13px;color:#888"></p><button class="btn" onclick="uploadAll()">✅ এই সবগুলো Upload করুন</button></div>
+<div class="box"><h3>🗂️ সব ছবি - Active / Inactive / Delete</h3><div id="adminList"></div></div>
+<div class="box"><h3>🐙 GitHub Settings - Pic এখানে জমা হবে</h3><p style="font-size:13px;color:#888">Token দিলে pic GitHub এ যাবে, না দিলে ফোনে থাকবে। Pic auto choto hoye jabe, Quality valo thakbe।</p><label>GitHub Username</label><input id="ghUser" placeholder="khorsheda974-collab"><label>GitHub Token (ghp_...)</label><input id="ghToken" type="password" placeholder="ghp_... token paste করুন"><label>Repo Name</label><input id="ghRepo" placeholder="Borka"><button class="btn" onclick="saveGH()">💾 GitHub Connect করুন</button></div>
+<div class="box"><h3>💬 WhatsApp নম্বর</h3><input id="waNum" placeholder="01XXXXXXXXX"><button class="btn" style="background:#25D366" onclick="changeWA()">WhatsApp নম্বর পরিবর্তন করুন</button></div>
+<button class="btn btn2" onclick="back()">দোকানে ফিরে যান</button>
 </div>
-<div class="box"><h3>⚙️ BOX 2 - সেটিংস + GitHub</h3>
-<h4>🐙 GitHub Settings - Pic এখানে জমা হবে</h4>
-<label>GitHub Username</label><input id="ghUser" placeholder="khorsheda974-collab">
-<label>GitHub Token (ghp_...)</label><input id="ghToken" type="password" placeholder="ghp_... token paste করুন">
-<label>Repo Name</label><input id="ghRepo" placeholder="Borka">
-<button class="btn" onclick="saveGH()">💾 GitHub Connect করুন</button><p style="font-size:13px;color:#888;margin-top:6px">Token দিলে pic GitHub এ যাবে, না দিলে ফোনে থাকবে। Pic auto choto hoye jabe, quality valo thakbe।</p>
-<hr style="margin:14px 0">
-<h4>🔑 পাসওয়ার্ড পরিবর্তন</h4><input id="newPass" placeholder="নতুন পাসওয়ার্ড"><button class="btn btn2" onclick="changePass()">পাসওয়ার্ড পরিবর্তন করুন</button>
-<h4 style="margin-top:14px">💬 WhatsApp নম্বর</h4><input id="waNum" placeholder="01XXXXXXXXX"><button class="btn" style="background:#25D366" onclick="changeWA()">WhatsApp নম্বর পরিবর্তন করুন</button>
-<button class="btn" style="background:#ff5722;margin-top:14px" onclick="if(confirm('সব ডাটা মুছে নতুন করে শুরু করবেন?')){localStorage.clear();location.reload()}">🔄 সব Clear করে নতুন করে শুরু করুন</button></div>
-</div><button class="btn btn2" onclick="back()" style="margin-top:14px">দোকানে ফিরে যান</button>
-</div>
+<div id="light"><div class="lightTop"><span id="lightCount">1 / 1</span><button onclick="closeLight()">✕</button></div><div style="position:relative;flex:1;display:flex;align-items:center;justify-content:center"><img id="lightImg" src=""><button class="navBtn" id="prevBtn" onclick="navLight(-1)">‹</button><button class="navBtn" id="nextBtn" onclick="navLight(1)">›</button></div><div id="lightInfo"></div></div>
+<div class="chick" id="chick1" onclick="chirp(this)">🐥<span>চিক চিক!</span></div>
+<div class="chick" id="chick2" onclick="chirp(this)">🐤<span>চিক চিক!</span></div>
 <script>
 let settings=JSON.parse(localStorage.getItem('khoji_settings'))||{pass:'11221122',wa:'8801712345678',ghUser:'khorsheda974-collab',ghToken:'',ghRepo:'Borka'};
-let cats=JSON.parse(localStorage.getItem('khoji_cats'))||[{name:'বোরকা',emoji:'🧕'},{name:'আবায়া',emoji:'👗'},{name:'হিজাব',emoji:'🧣'}];
+let cats=JSON.parse(localStorage.getItem('khoji_cats'))||['বোরকা','আবায়া','হিজাব'];
 let products=JSON.parse(localStorage.getItem('khoji_products'))||[
-{name:'প্রিমিয়াম ডাবল লেয়ার আবায়া',cat:'আবায়া',price:1850,old:2450,active:true,sizes:['S','M','L','XL'],colours:[{name:'Kalo',hex:'#111',imgs:['https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600']}]},
-{name:'লাক্সারি এমব্রয়ডারি বোরকা',cat:'বোরকা',price:2250,old:2950,active:true,sizes:['M','L','XL'],colours:[{name:'Kalo',hex:'#111',imgs:['https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600']}]},
-{name:'প্রিমিয়াম হিজাব সেট',cat:'হিজাব',price:850,old:1200,active:true,sizes:['Free Size'],colours:[{name:'Kalo',hex:'#111',imgs:['https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600']}]}
+{img:'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800',cat:'আবায়া',body:'44',long:'54',price:1850,old:2450,active:true},
+{img:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800',cat:'বোরকা',body:'46',long:'56',price:2250,old:2950,active:true},
+{img:'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800',cat:'হিজাব',body:'Free Size',long:'72',price:850,old:1200,active:true}
 ];
-products.forEach(p=>{if(p.active===undefined)p.active=true;});
-let colorData=[], selCat='all', sel={cIdx:0,size:'M',idx:0,imgIdx:0};
+let selCat='সব', pending=[], lightList=[], lightIdx=0;
 function saveAll(){localStorage.setItem('khoji_settings',JSON.stringify(settings));localStorage.setItem('khoji_cats',JSON.stringify(cats));localStorage.setItem('khoji_products',JSON.stringify(products));}
-function waLink(){return 'https://wa.me/'+settings.wa+'?text='+encodeURIComponent('আসসালামু আলাইকুম KHOJI! আমি এই ড্রেসটা নিতে চাই।');}
-function refreshWA(){document.getElementById('waTop').href=waLink();document.getElementById('waMid').href=waLink();}
-function updateGHStatus(){document.getElementById('ghStatus').innerText=settings.ghToken?'Connected ✅':'Not Connected ❌';document.getElementById('ghUser').value=settings.ghUser||'';document.getElementById('ghToken').value=settings.ghToken||'';document.getElementById('ghRepo').value=settings.ghRepo||'';}
-function renderCats(){
- document.getElementById('catRail').innerHTML=`<div class="catItem ${selCat=='all'?'catActive':''}" onclick="selCat='all';renderAll()"><div class="hanger"><i></i></div><div class="catBox" style="background:linear-gradient(135deg,#c2185b,#ff6e9a)"><span>✨</span>সবগুলো</div><p>সব প্রোডাক্ট</p></div>`+cats.map((c,i)=>`<div class="catItem ${selCat==c.name?'catActive':''}" onclick="selCat='${c.name}';renderAll()"><div class="hanger"><i></i></div><div class="catBox" style="background:linear-gradient(135deg,#${['c2185b','673ab7','009688','ff5722','607d8b'][i%5]},#ff8a80)"><span>${c.emoji}</span>${c.name}</div><p>${c.name}</p></div>`).join('');
- document.getElementById('catList').innerHTML=cats.map((c,i)=>`<div style="display:flex;justify-content:space-between;background:#fff8f5;padding:8px;border-radius:10px;margin:5px 0"><span>${c.emoji} ${c.name}</span><button onclick="delCat(${i})" style="background:red;color:#fff;border:none;padding:5px 10px;border-radius:8px">মুছুন</button></div>`).join('');
- document.getElementById('pCat').innerHTML=cats.map(c=>`<option>${c.name}</option>`).join('');
-}
-function renderProducts(){
- let list=products.map((p,idx)=>({...p,_i:idx})).filter(p=>p.active!==false && (selCat=='all'||p.cat==selCat));
- document.getElementById('prodTitle').innerText=selCat=='all'?'✨ সব প্রোডাক্ট':'✨ '+selCat+' - '+list.length+' টি প্রোডাক্ট';
- document.getElementById('rail').innerHTML=list.length?list.map(p=>`<div class="item" onclick="openProduct(${p._i})"><div class="hanger"><i></i></div><div class="cloth"><img src="${p.colours[0].imgs[0]}"><span>${p.cat}</span></div><p>${p.name}<br><small>৳${p.price}</small> <span style="color:#999;font-size:11px"><s>৳${p.old}</s></span></p></div>`).join(''):'<p style="padding:20px;text-align:center">এই ক্যাটাগরিতে এখনো কোনো Active প্রোডাক্ট নেই।</p>';
+function waLinkFor(p){return 'https://wa.me/'+settings.wa+'?text='+encodeURIComponent('আসসালামু আলাইকুম KHOJI! এই ড্রেসটা নিতে চাই\nCategory: '+p.cat+'\nBody: '+p.body+'\nLong: '+p.long+'\nPrice: ৳'+p.price);}
+function updateGH(){document.getElementById('ghStatus').innerText=settings.ghToken?'Connected ✅':'Not Connected ❌';document.getElementById('ghUser').value=settings.ghUser||'';document.getElementById('ghToken').value=settings.ghToken||'';document.getElementById('ghRepo').value=settings.ghRepo||'';}
+function saveGH(){settings.ghUser=document.getElementById('ghUser').value.trim();settings.ghToken=document.getElementById('ghToken').value.trim();settings.ghRepo=document.getElementById('ghRepo').value.trim();saveAll();updateGH();alert(settings.ghToken?'✅ GitHub Connected! এখন থেকে pic GitHub এ যাবে।':'GitHub Token মুছে ফেলা হয়েছে');}
+function renderHome(){
+ document.getElementById('waTop').href='https://wa.me/'+settings.wa+'?text='+encodeURIComponent('আসসালামু আলাইকুম KHOJI!');
+ document.getElementById('catBar').innerHTML=`<button class="catBtn ${selCat=='সব'?'sel':''}" onclick="selCat='সব';renderHome()">সবগুলো</button>`+cats.map(c=>`<button class="catBtn ${selCat==c?'sel':''}" onclick="selCat='${c}';renderHome()">${c}</button>`).join('');
+ let list=products.map((p,i)=>({...p,_i:i})).filter(p=>p.active!==false&&(selCat=='সব'||p.cat==selCat));
+ document.getElementById('gallery').innerHTML=list.length?list.map(p=>`<div class="card"><img src="${p.img}" onclick="openLight(${p._i})"><div class="cardInfo"><b>${p.cat} - Body ${p.body}</b><span>Body: ${p.body} | Long: ${p.long}</span><span class="price">৳${p.price} ${p.old?'<s style="color:#999;font-size:12px">৳'+p.old+'</s>':''}</span><a class="waBtn" href="${waLinkFor(p)}" target="_blank">💬 WhatsApp এ পাঠান</a></div></div>`).join(''):'<p style="grid-column:1/-1;text-align:center;padding:20px">এই ক্যাটাগরিতে এখনো কোনো Active ছবি নেই।</p>';
  document.getElementById('totalP').innerText=products.length;
- document.getElementById('prodList').innerHTML=products.map((p,i)=>`<div style="background:#fff8f5;padding:10px;border-radius:10px;margin:6px 0"><div style="display:flex;justify-content:space-between;align-items:center"><b>${p.name}</b><span style="font-size:12px">${p.active!==false?'🟢 Active':'🔴 Inactive'}</span></div><div style="font-size:12px;color:#777">${p.cat} | ৳${p.price}</div><div style="display:flex;gap:6px;margin-top:8px"><button onclick="toggleActive(${i})" class="${p.active!==false?'toggleOn':'toggleOff'}">${p.active!==false?'✅ Active - Inactive করুন':'⏸️ Inactive - Active করুন'}</button><button onclick="delProd(${i})" style="background:red;color:#fff;border:none;padding:5px 10px;border-radius:8px">🗑️ Delete</button></div></div>`).join('');
-}
-function renderAll(){renderCats();renderProducts();refreshWA();}
-function toggleActive(i){products[i].active=products[i].active===false?true:false;saveAll();renderAll();}
-function openProduct(i){if(products[i].active===false)return;sel={cIdx:0,size:products[i].sizes[0],idx:i,imgIdx:0};renderDetail();document.getElementById('detail').scrollIntoView({behavior:'smooth'});}
-function renderDetail(){
- let p=products[sel.idx];let col=p.colours[sel.cIdx];let main=col.imgs[sel.imgIdx]||col.imgs[0];
- document.getElementById('detail').style.display='block';
- document.getElementById('detail').innerHTML=`<img src="${main}" onclick="window.open(this.src,'_blank')" title="Zoom korte chap dao"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${col.imgs.map((im,j)=>`<img src="${im}" onclick="sel.imgIdx=${j};renderDetail()" style="width:60px;height:60px;object-fit:cover;border-radius:10px;border:${j==sel.imgIdx?'3px solid #c2185b':'1px solid #ddd'}">`).join('')}</div><h2 style="margin-top:10px">${p.name}</h2><p style="color:#888;font-size:13px">ক্যাটাগরি: ${p.cat} | প্রিমিয়াম ফেব্রিক্স</p><div class="price">৳${p.price} <s>৳${p.old}</s> <span style="background:#e8f5e9;color:#2e7d32;padding:3px 8px;border-radius:20px;font-size:12px">-${Math.round((1-p.price/p.old)*100)}%</span></div><div class="label">🎨 Colour - <b>${col.name}</b></div><div>${p.colours.map((c,j)=>`<button class="colorBtn ${j==sel.cIdx?'sel':''}" onclick="sel.cIdx=${j};sel.imgIdx=0;renderDetail()"><span style="display:inline-block;width:14px;height:14px;background:${c.hex};border-radius:50%;vertical-align:middle;margin-right:6px"></span>${c.name}</button>`).join('')}</div><div class="label">📏 সাইজ</div><div class="sizes">${p.sizes.map(s=>`<button class="size ${s==sel.size?'sel':''}" onclick="sel.size='${s}';renderDetail()">${s}</button>`).join('')}</div><div class="ssBox">📸 <b>এই ড্রেসটা পছন্দ হয়েছে?</b><br>উপরের ছবির <b>Screenshot</b> নিন - Pic e chap dile Zoom hobe<br>তারপর নিচের বাটনে চাপ দিয়ে WhatsApp এ পাঠিয়ে দিন<br>আমরা দাম + সাইজ কনফার্ম করে দিবো</div><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#25D366" href="https://wa.me/${settings.wa}?text=${encodeURIComponent('আসসালামু আলাইকুম KHOJI! এই ড্রেসটা নিতে চাই: '+p.name+' | Colour: '+col.name+' | Size: '+sel.size+' | দাম: ৳'+p.price+' - Screenshot টা দেখুন 👇')}" target="_blank">💬 Screenshot পাঠান - WhatsApp</a>`;
+ document.getElementById('catList').innerHTML=cats.map((c,i)=>`<div style="display:flex;justify-content:space-between;background:#fff8f5;padding:8px;border-radius:10px;margin:5px 0"><span>${c}</span><button onclick="delCat(${i})" style="background:red;color:#fff;border:none;padding:5px 10px;border-radius:8px">মুছুন</button></div>`).join('');
+ document.getElementById('upCat').innerHTML=cats.map(c=>`<option>${c}</option>`).join('');
+ document.getElementById('adminList').innerHTML=products.map((p,i)=>`<div class="adminItem"><img src="${p.img}"><div style="flex:1"><b>${p.cat}</b><br><span style="font-size:12px">Body ${p.body} | Long ${p.long} | ৳${p.price} | ${p.active!==false?'🟢 Active':'🔴 Inactive'}</span></div><button onclick="toggleActive(${i})" style="background:${p.active!==false?'#2e7d32':'#999'};color:#fff;border:none;padding:6px 10px;border-radius:8px">${p.active!==false?'Active':'Inactive'}</button><button onclick="delProd(${i})" style="background:red;color:#fff;border:none;padding:6px 10px;border-radius:8px">🗑️</button></div>`).join('');
 }
 function showLogin(){document.getElementById('shop').style.display='none';document.getElementById('loginBox').style.display='block';}
-function back(){document.getElementById('shop').style.display='block';document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='none';}
-function checkPass(){if(document.getElementById('pass').value==settings.pass){document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='block';if(colorData.length==0)addColorBox();document.getElementById('waNum').value=settings.wa;updateGHStatus();}else alert('❌ ভুল পাসওয়ার্ড!');}
-function addCategory(){let n=document.getElementById('catName').value.trim();if(!n){alert('ক্যাটাগরি নাম দিন');return;}cats.push({name:n,emoji:'✨'});saveAll();document.getElementById('catName').value='';renderAll();alert('✅ ক্যাটাগরি যোগ হয়েছে!');}
-function delCat(i){if(confirm('এই ক্যাটাগরি মুছবেন?')){cats.splice(i,1);saveAll();renderAll();}}
-function addColorBox(){let idx=colorData.length;colorData.push({name:'',hex:'#111111',imgs:[]});let div=document.createElement('div');div.className='colBox';div.innerHTML=`<b>Colour ${idx+1}</b><input placeholder="Colour এর নাম - যেমন: Kalo / Merun" oninput="colorData[${idx}].name=this.value"><div style="display:flex;gap:8px;align-items:center"><input type="color" value="#111111" style="width:60px;height:44px;padding:2px" oninput="colorData[${idx}].hex=this.value"><span>রং সিলেক্ট করুন</span></div><button class="btn btn3" onclick="document.getElementById('file${idx}').click()">📸 এই Colour এর Pic - Gallery থেকে নিন - 50+ pic jabe</button><input type="file" id="file${idx}" accept="image/*" multiple style="display:none" onchange="handleColorFiles(${idx},this)"><div class="preview" id="prev${idx}"></div><p id="up${idx}" style="font-size:12px;color:#888"></p>`;document.getElementById('colorList').appendChild(div);}
-async function handleColorFiles(idx,inp){
- for(let f of inp.files){
-  document.getElementById('up'+idx).innerText='⏳ Pic auto choto kore Upload হচ্ছে...';
-  let resizedBase64 = await new Promise(res=>{
-    let img = new Image(); let reader = new FileReader();
-    reader.onload = e=>{
-      img.onload = ()=>{
-        let canvas = document.createElement('canvas');
-        let max = 1600; let w = img.width, h = img.height;
-        if(w > max || h > max){ if(w > h){ h = h * max / w; w = max; } else { w = w * max / h; h = max; } }
-        canvas.width = w; canvas.height = h;
-        let ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
-        res(canvas.toDataURL('image/jpeg', 0.85));
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(f);
-  });
-  let base64 = resizedBase64.split(',')[1]; let previewUrl = resizedBase64;
+function back(){document.getElementById('shop').style.display='block';document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='none';renderHome();}
+function checkPass(){if(document.getElementById('pass').value==settings.pass){document.getElementById('loginBox').style.display='none';document.getElementById('adminPage').style.display='block';document.getElementById('waNum').value=settings.wa;updateGH();renderHome();}else alert('❌ ভুল পাসওয়ার্ড!');}
+function addCategory(){let n=document.getElementById('catName').value.trim();if(!n)return alert('ক্যাটাগরি নাম দিন');cats.push(n);saveAll();document.getElementById('catName').value='';renderHome();alert('✅ ক্যাটাগরি যোগ হয়েছে');}
+function delCat(i){if(confirm('এই ক্যাটাগরি মুছবেন?')){cats.splice(i,1);saveAll();renderHome();}}
+function toggleActive(i){products[i].active=products[i].active===false?true:false;saveAll();renderHome();}
+function delProd(i){if(confirm('এই ছবি একদম মুছে ফেলবেন?')){products.splice(i,1);saveAll();renderHome();}}
+function changeWA(){let w=document.getElementById('waNum').value.trim();if(!w)return alert('নম্বর দিন');settings.wa=w.replace(/^0/,'880');saveAll();renderHome();alert('✅ WhatsApp নম্বর পরিবর্তন হয়েছে');}
+async function handleSelect(inp){for(let f of inp.files){let resized=await resizeImage(f);pending.push({file:f,url:resized,base64:resized.split(',')[1]});}renderPending();inp.value='';}
+function resizeImage(file){return new Promise(res=>{let reader=new FileReader();reader.onload=e=>{let img=new Image();img.onload=()=>{let max=1600,w=img.width,h=img.height;if(w>max||h>max){if(w>h){h=h*max/w;w=max;}else{w=w*max/h;h=max;}}let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);res(c.toDataURL('image/jpeg',0.85));};img.src=e.target.result;};reader.readAsDataURL(file);});}
+function renderPending(){document.getElementById('prevWrap').innerHTML=pending.map((p,i)=>`<div class="prevItem"><img src="${p.url}"><button onclick="pending.splice(${i},1);renderPending()">✕</button></div>`).join('');document.getElementById('upMsg').innerText=pending.length?pending.length+' টা ছবি Ready - ভুলটা ❌ দিয়ে কেটে দিন, তারপর Upload করুন':'';}
+async function uploadAll(){
+ if(!pending.length)return alert('আগে ছবি Select করুন');
+ let cat=document.getElementById('upCat').value,body=document.getElementById('upBody').value||'Free Size',long=document.getElementById('upLong').value||'-',price=+document.getElementById('upPrice').value||0,old=+document.getElementById('upOld').value||0;
+ if(!price)return alert('Price দিন');
+ document.getElementById('upMsg').innerText='⏳ Upload হচ্ছে... Pic auto choto kora hoise, Quality valo thakbe';
+ for(let p of pending){
+  let finalUrl=p.url;
   if(settings.ghToken && settings.ghUser && settings.ghRepo){
    try{
-    let fileName='images/'+Date.now()+'-'+Math.floor(Math.random()*9999)+'-'+f.name.replace(/\s/g,'');
-    let resp=await fetch(`https://api.github.com/repos/${settings.ghUser}/${settings.ghRepo}/contents/${fileName}`,{method:'PUT',headers:{'Authorization':'token '+settings.ghToken,'Content-Type':'application/json'},body:JSON.stringify({message:'Upload '+f.name,content:base64})});
+    let fileName='images/'+Date.now()+'-'+Math.floor(Math.random()*9999)+'.jpg';
+    let resp=await fetch(`https://api.github.com/repos/${settings.ghUser}/${settings.ghRepo}/contents/${fileName}`,{method:'PUT',headers:{'Authorization':'token '+settings.ghToken,'Content-Type':'application/json'},body:JSON.stringify({message:'Upload '+fileName,content:p.base64})});
     let data=await resp.json();
-    if(data.content && data.content.download_url){colorData[idx].imgs.push(data.content.download_url);document.getElementById('prev'+idx).innerHTML+=`<img src="${data.content.download_url}">`;document.getElementById('up'+idx).innerText='✅ GitHub এ Save হয়েছে! Quality valo ase.';continue;}
+    if(data.content && data.content.download_url) finalUrl=data.content.download_url;
    }catch(e){}
   }
-  colorData[idx].imgs.push(previewUrl); document.getElementById('prev'+idx).innerHTML+=`<img src="${previewUrl}">`; document.getElementById('up'+idx).innerText='✅ Pic Ready! Auto choto kora hoise.';
+  products.unshift({img:finalUrl,cat:cat,body:body,long:long,price:price,old:old,active:true});
  }
+ saveAll();pending=[];renderPending();renderHome();document.getElementById('upMsg').innerText='✅ Upload হয়ে গেছে! Refresh দিলেই সবাই দেখতে পাবে।';alert('✅ Upload হয়ে গেছে!');
 }
-function addProduct(){let n=document.getElementById('pName').value,cat=document.getElementById('pCat').value,p=+document.getElementById('pPrice').value,old=+document.getElementById('pOld').value||p,sz=document.getElementById('pSizes').value||'S, M, L, XL';let valid=colorData.filter(c=>c.name && c.imgs.length>0);if(!n||!p){alert('নাম আর দাম দিন');return;}if(!valid.length){alert('১ টা Colour এর নাম + Pic দিন');return;}products.push({name:n,cat:cat,price:p,old:old,active:true,sizes:sz.split(',').map(s=>s.trim()),colours:valid});saveAll();colorData=[];document.getElementById('colorList').innerHTML='';addColorBox();renderAll();alert('✅ প্রোডাক্ট যোগ হয়ে গেছে! এখন Active আছে, সবাই দেখতে পারবে।');back();}
-function delProd(i){if(confirm('এই প্রোডাক্ট একদম মুছে ফেলবেন?')){products.splice(i,1);saveAll();renderAll();}}
-function changePass(){let np=document.getElementById('newPass').value;if(!np){alert('নতুন পাসওয়ার্ড দিন');return;}settings.pass=np;saveAll();alert('✅ পাসওয়ার্ড পরিবর্তন হয়ে গেছে!');}
-function changeWA(){let w=document.getElementById('waNum').value.trim();if(!w){alert('WhatsApp নম্বর দিন');return;}settings.wa=w.replace(/^0/,'880');saveAll();refreshWA();alert('✅ WhatsApp নম্বর পরিবর্তন হয়েছে: '+settings.wa);}
-function saveGH(){settings.ghUser=document.getElementById('ghUser').value.trim();settings.ghToken=document.getElementById('ghToken').value.trim();settings.ghRepo=document.getElementById('ghRepo').value.trim();saveAll();updateGHStatus();alert(settings.ghToken?'✅ GitHub Connected! এখন থেকে pic GitHub এ যাবে।':'GitHub Token মুছে ফেলা হয়েছে');}
-renderAll();
+function openLight(realIdx){lightList=products.map((p,i)=>({...p,_i:i})).filter(p=>p.active!==false&&(selCat=='সব'||p.cat==selCat));lightIdx=lightList.findIndex(p=>p._i==realIdx);if(lightIdx<0)lightIdx=0;showLight();}
+function showLight(){let p=lightList[lightIdx];document.getElementById('light').style.display='flex';document.getElementById('lightImg').src=p.img;document.getElementById('lightCount').innerText=(lightIdx+1)+' / '+lightList.length;document.getElementById('lightInfo').innerHTML=`<b>${p.cat} - Body ${p.body}</b><br><span style="font-size:13px;color:#666">Body: ${p.body} | Long: ${p.long}</span><div style="color:#c2185b;font-weight:800;font-size:18px;margin-top:4px">৳${p.price} ${p.old?'<s style="color:#999;font-size:13px">৳'+p.old+'</s>':''}</div><a class="waBtn" href="${waLinkFor(p)}" target="_blank">💬 WhatsApp এ পাঠান - এই ছবিটা নিতে চাই</a>`;}
+function navLight(d){lightIdx=(lightIdx+d+lightList.length)%lightList.length;showLight();}
+function closeLight(){document.getElementById('light').style.display='none';}
+let sx=0;document.getElementById('lightImg').addEventListener('touchstart',e=>sx=e.touches[0].clientX);document.getElementById('lightImg').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx;if(dx<-50)navLight(1);if(dx>50)navLight(-1);});
+let audioCtx=null;
+function chirp(el){let s=el.querySelector('span');s.style.display='block';setTimeout(()=>s.style.display='none',900);try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();let t=audioCtx.currentTime;[0,0.15,0.3].forEach((off,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(2200+i*300,t+off);o.frequency.exponentialRampToValueAtTime(3200,t+off+0.08);g.gain.setValueAtTime(0.12,t+off);g.gain.exponentialRampToValueAtTime(0.001,t+off+0.12);o.connect(g);g.connect(audioCtx.destination);o.start(t+off);o.stop(t+off+0.13);});}catch(e){}}
+setInterval(()=>{if(Math.random()>0.4){let c=Math.random()>0.5?document.getElementById('chick1'):document.getElementById('chick2');chirp(c);}},6000);
+renderHome();
 </script>
 </body>
 </html>
