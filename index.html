@@ -5,6 +5,7 @@
 <title>KHOJI - Premium Modest Fashion</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:pan-y}
 body{background:#fffaf7;max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 30px rgba(0,0,0,.08);position:relative;overflow-x:hidden}
 header{position:sticky;top:0;z-index:99;background:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
 .logo{font-size:36px;font-weight:900;letter-spacing:2px;line-height:1;white-space:nowrap;flex-shrink:0;background:linear-gradient(135deg,#c2185b 20%,#ff6e9a 50%,#673ab7 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -51,14 +52,19 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radiu
 .badge{padding:3px 9px;border-radius:20px;font-size:12px;font-weight:800}.bPending{background:#fff3cd;color:#856404}.bCourier{background:#d4edda;color:#155724}.bDone{background:#cce5ff;color:#004085}
 .toggleOn{background:#2e7d32;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:700}.toggleOff{background:#999;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:700}
 .cartRow{display:flex;gap:10px;background:#fff8f5;padding:10px;border-radius:12px;margin:8px 0;align-items:center}
-#birdLayer{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:100vh;pointer-events:none;z-index:50;overflow:hidden}
-.bird{position:absolute;width:38px;height:38px;cursor:pointer;pointer-events:auto;transition:left .9s ease-in-out, top .9s ease-in-out, transform .3s, opacity .4s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));user-select:none}
-.bird img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.bird.sitting{animation:birdSit 1.6s ease-in-out infinite}
-@keyframes birdSit{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
+/* PAKHI LAYER - SCROLL BLOCK KORBE NA */
+#birdLayer{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:0;pointer-events:none;z-index:50;overflow:visible}
+.bird{position:fixed;width:44px;height:34px;cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:left .9s ease-in-out, top .9s ease-in-out, opacity .4s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));user-select:none;z-index:51}
+.bird svg{width:100%;height:100%;overflow:visible}
+.bird .wingL{transform-origin:22px 16px;animation:flapL .45s ease-in-out infinite}
+.bird .wingR{transform-origin:22px 16px;animation:flapR .45s ease-in-out infinite}
+@keyframes flapL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-38deg)}}
+@keyframes flapR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(38deg)}}
+.bird.sitting .wingL,.bird.sitting .wingR{animation-duration:.8s}
 .bird.flying{animation:birdFly .18s ease-in-out infinite}
-@keyframes birdFly{0%,100%{transform:translateY(0) scale(1.05) rotate(-8deg)}50%{transform:translateY(-7px) scale(1.15) rotate(8deg)}}
-.birdTalk{position:absolute;background:#fff;border:1px solid #ffd1dc;padding:4px 9px;border-radius:12px;font-size:12px;font-weight:800;color:#c2185b;white-space:nowrap;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.12);opacity:0;transition:opacity .3s;transform:translate(-50%,-100%);z-index:10}
+.bird.flying .wingL,.bird.flying .wingR{animation-duration:.14s}
+@keyframes birdFly{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+.birdTalk{position:absolute;left:50%;top:-6px;background:#fff;border:1px solid #ffd1dc;padding:4px 9px;border-radius:12px;font-size:12px;font-weight:800;color:#c2185b;white-space:nowrap;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.12);opacity:0;transition:opacity .3s;transform:translate(-50%,-100%);z-index:10}
 @media(max-width:480px){body{box-shadow:none}.hero h1{font-size:22px}.catItem,.item{flex:0 0 128px}.catBox{height:178px}.cloth{height:250px}#detail{margin:10px;padding:14px}.modalIn{margin:8px;padding:18px}}
 @media(min-width:481px){.catItem,.item{flex:0 0 138px}}
 </style>
@@ -214,24 +220,27 @@ function playChirp(){
     }
   }catch(e){}
 }
-// REAL PAKHI - 4 ta, choto, asol chobi
-let birdImgs=[
-'https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=200&h=200&fit=crop',
-'https://images.unsplash.com/photo-1444464666168-49d633b86797?w=200&h=200&fit=crop',
-'https://images.unsplash.com/photo-1522858547137-f1dcec554f55?w=200&h=200&fit=crop',
-'https://images.unsplash.com/photo-1555169062-013468b47731?w=200&h=200&fit=crop'
+// REAL PAKHI - SVG, dana jhaptabe, gol picture na
+let birdColors=[
+  {body:'#ffffff',wing:'#f1f5f9',belly:'#ffffff'},
+  {body:'#ff9eb5',wing:'#ff6e9a',belly:'#ffd1dc'},
+  {body:'#8ecbff',wing:'#4aa8ff',belly:'#cce8ff'},
+  {body:'#ffe066',wing:'#ffb800',belly:'#fff3b0'}
 ];
+function birdSVG(c){
+  return '<svg viewBox="0 0 44 34"><ellipse class="wingL" cx="16" cy="14" rx="14" ry="6" fill="'+c.wing+'" stroke="#00000022"/><ellipse class="wingR" cx="28" cy="14" rx="14" ry="6" fill="'+c.wing+'" stroke="#00000022"/><ellipse cx="22" cy="20" rx="11" ry="9" fill="'+c.body+'" stroke="#00000018"/><ellipse cx="22" cy="23" rx="7" ry="5" fill="'+c.belly+'"/><circle cx="30" cy="15" r="5.5" fill="'+c.body+'" stroke="#00000018"/><circle cx="31.5" cy="14" r="1.3" fill="#111"/><path d="M36 15 L41 16.5 L36 18 Z" fill="#ff8c00"/><path d="M18 28 L22 30 L26 28" stroke="#ff8c00" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
+}
 let birdSpots=[
-  {left:16, top:95},{left:400, top:98},{left:210, top:165},{left:30, top:295},
-  {left:385, top:300},{left:200, top:360},{left:35, top:560},{left:380, top:565},
-  {left:60, top:700},{left:340, top:710}
+  {left:12, top:105},{left:360, top:108},{left:200, top:170},{left:20, top:300},
+  {left:380, top:310},{left:190, top:370},{left:30, top:580},{left:370, top:585},
+  {left:55, top:720},{left:330, top:730}
 ];
 function createBirds(){
   let layer=document.getElementById('birdLayer');
-  birdImgs.forEach((src,i)=>{
+  birdColors.forEach((c,i)=>{
     let b=document.createElement('div');
     b.className='bird sitting';
-    b.innerHTML='<img src="'+src+'" alt="pakhi"><div class="birdTalk"></div>';
+    b.innerHTML=birdSVG(c)+'<div class="birdTalk"></div>';
     let spot=birdSpots[i*2];
     b.dataset.homeLeft=spot.left; b.dataset.homeTop=spot.top;
     b.style.left=spot.left+'px'; b.style.top=spot.top+'px';
@@ -244,13 +253,11 @@ function createBirds(){
       talk.innerText=settings.birdTalks[talkIdx % settings.birdTalks.length];
       talkIdx++;
       talk.style.opacity='1';
-      // 1 sec kotha bolbe, tarpor ure jabe
       setTimeout(()=>{
         talk.style.opacity='0';
         b.classList.remove('sitting'); b.classList.add('flying');
-        b.style.left=(parseInt(b.style.left)+ (Math.random()<0.5?-90:90))+'px';
-        b.style.top='20px'; b.style.opacity='0';
-        // 2 sec por abar fire asbe
+        b.style.left=(parseInt(b.style.left)+ (Math.random()<0.5?-80:80))+'px';
+        b.style.top='18px'; b.style.opacity='0';
         setTimeout(()=>{
           b.style.left=b.dataset.homeLeft+'px';
           b.style.top=b.dataset.homeTop+'px';
@@ -259,18 +266,8 @@ function createBirds(){
         },2000);
       },1000);
     };
-    layer.appendChild(b);
+    document.body.appendChild(b);
   });
-  // Scroll korle pakhi niche asbe - layer fixed tai sathe sathe dekhbe
-  window.addEventListener('scroll',()=>{
-    let y=window.scrollY;
-    document.querySelectorAll('.bird').forEach((b,idx)=>{
-      if(b.dataset.busy=='1') return;
-      let base=parseInt(b.dataset.homeTop);
-      let shift=Math.min(y*0.15, 80);
-      b.style.top=(base+shift)+'px';
-    });
-  },{passive:true});
 }
 renderAll(); startAutoScroll(); createBirds();
 </script>
