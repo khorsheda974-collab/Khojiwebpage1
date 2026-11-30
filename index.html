@@ -17,7 +17,9 @@ header{position:sticky;top:0;z-index:99;background:#fff;padding:10px 12px;displa
 .secTitle{padding:10px 16px;font-size:19px;font-weight:800}
 .railWrap{background:linear-gradient(#fff,#fff0f3);margin:10px;border-radius:20px;padding:8px 8px 4px;box-shadow:0 10px 30px rgba(0,0,0,.07);overflow:hidden;position:relative}
 .rod{height:8px;background:#222;border-radius:10px;margin:22px 8px 0;position:relative}.rod:before,.rod:after{content:"";position:absolute;width:8px;height:28px;background:#222;top:-22px}.rod:before{left:10px}.rod:after{right:10px}
-.rail{display:flex;gap:10px;overflow-x:auto;padding:12px 6px;scrollbar-width:none;scroll-snap-type:none;touch-action:pan-x;-webkit-overflow-scrolling:touch;cursor:grab;user-select:none}.rail:active{cursor:grabbing}.rail::-webkit-scrollbar{display:none}
+/* SCROLL FIX - rail er upor touch korleo upore-niche scroll hobe */
+.rail{display:flex;gap:10px;overflow-x:auto;padding:12px 6px;scrollbar-width:none;touch-action:pan-y;-webkit-overflow-scrolling:touch;cursor:grab;user-select:none;overscroll-behavior-x:contain}
+.rail:active{cursor:grabbing}.rail::-webkit-scrollbar{display:none}
 .catItem,.item{flex:0 0 128px;text-align:center;cursor:pointer;transform-origin:top center;animation:sway 3.2s ease-in-out infinite;scroll-snap-align:start;flex-shrink:0}
 @keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
 .catItem:hover,.item:hover{animation:swing .6s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
@@ -52,17 +54,17 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radiu
 .badge{padding:3px 9px;border-radius:20px;font-size:12px;font-weight:800}.bPending{background:#fff3cd;color:#856404}.bCourier{background:#d4edda;color:#155724}.bDone{background:#cce5ff;color:#004085}
 .toggleOn{background:#2e7d32;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:700}.toggleOff{background:#999;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:700}
 .cartRow{display:flex;gap:10px;background:#fff8f5;padding:10px;border-radius:12px;margin:8px 0;align-items:center}
-/* PAKHI LAYER - SCROLL BLOCK KORBE NA */
+/* 2D PAKHI - Tumar deya chobir 3 ta */
 #birdLayer{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:0;pointer-events:none;z-index:50;overflow:visible}
-.bird{position:fixed;width:44px;height:34px;cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:left .9s ease-in-out, top .9s ease-in-out, opacity .4s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));user-select:none;z-index:51}
-.bird svg{width:100%;height:100%;overflow:visible}
-.bird .wingL{transform-origin:22px 16px;animation:flapL .45s ease-in-out infinite}
-.bird .wingR{transform-origin:22px 16px;animation:flapR .45s ease-in-out infinite}
-@keyframes flapL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-38deg)}}
-@keyframes flapR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(38deg)}}
-.bird.sitting .wingL,.bird.sitting .wingR{animation-duration:.8s}
-.bird.flying{animation:birdFly .18s ease-in-out infinite}
-.bird.flying .wingL,.bird.flying .wingR{animation-duration:.14s}
+.bird{position:fixed;width:46px;height:46px;cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:left .9s ease-in-out, top .9s ease-in-out, opacity .4s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));user-select:none;z-index:51}
+.bird .bImg{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.bird.sitting{animation:birdSit 1s ease-in-out infinite}
+@keyframes birdSit{0%,100%{transform:translateY(0) rotate(-3deg) scale(1)}50%{transform:translateY(-3px) rotate(3deg) scale(1.05)}}
+.bird.sitting .bImg{animation:flap 0.45s ease-in-out infinite}
+@keyframes flap{0%,100%{transform:scaleX(1) scaleY(1)}50%{transform:scaleX(0.88) scaleY(1.12)}}
+.bird.flying{animation:birdFly .16s ease-in-out infinite}
+.bird.flying .bImg{animation:flapFast .14s ease-in-out infinite}
+@keyframes flapFast{0%,100%{transform:scaleX(0.8) scaleY(1.2) rotate(-6deg)}50%{transform:scaleX(1.15) scaleY(0.85) rotate(6deg)}}
 @keyframes birdFly{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
 .birdTalk{position:absolute;left:50%;top:-6px;background:#fff;border:1px solid #ffd1dc;padding:4px 9px;border-radius:12px;font-size:12px;font-weight:800;color:#c2185b;white-space:nowrap;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.12);opacity:0;transition:opacity .3s;transform:translate(-50%,-100%);z-index:10}
 @media(max-width:480px){body{box-shadow:none}.hero h1{font-size:22px}.catItem,.item{flex:0 0 128px}.catBox{height:178px}.cloth{height:250px}#detail{margin:10px;padding:14px}.modalIn{margin:8px;padding:18px}}
@@ -220,27 +222,22 @@ function playChirp(){
     }
   }catch(e){}
 }
-// REAL PAKHI - SVG, dana jhaptabe, gol picture na
-let birdColors=[
-  {body:'#ffffff',wing:'#f1f5f9',belly:'#ffffff'},
-  {body:'#ff9eb5',wing:'#ff6e9a',belly:'#ffd1dc'},
-  {body:'#8ecbff',wing:'#4aa8ff',belly:'#cce8ff'},
-  {body:'#ffe066',wing:'#ffb800',belly:'#fff3b0'}
+// 2D PAKHI - 3 ta, tumar chobir moto - birds.jpg theke kete nibe
+let birdDefs=[
+  {pos:'0% 50%', name:'Beguni'},
+  {pos:'50% 50%', name:'Nil'},
+  {pos:'100% 50%', name:'Holud'}
 ];
-function birdSVG(c){
-  return '<svg viewBox="0 0 44 34"><ellipse class="wingL" cx="16" cy="14" rx="14" ry="6" fill="'+c.wing+'" stroke="#00000022"/><ellipse class="wingR" cx="28" cy="14" rx="14" ry="6" fill="'+c.wing+'" stroke="#00000022"/><ellipse cx="22" cy="20" rx="11" ry="9" fill="'+c.body+'" stroke="#00000018"/><ellipse cx="22" cy="23" rx="7" ry="5" fill="'+c.belly+'"/><circle cx="30" cy="15" r="5.5" fill="'+c.body+'" stroke="#00000018"/><circle cx="31.5" cy="14" r="1.3" fill="#111"/><path d="M36 15 L41 16.5 L36 18 Z" fill="#ff8c00"/><path d="M18 28 L22 30 L26 28" stroke="#ff8c00" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
-}
 let birdSpots=[
-  {left:12, top:105},{left:360, top:108},{left:200, top:170},{left:20, top:300},
-  {left:380, top:310},{left:190, top:370},{left:30, top:580},{left:370, top:585},
-  {left:55, top:720},{left:330, top:730}
+  {left:10, top:110},{left:360, top:115},{left:200, top:175},
+  {left:18, top:310},{left:375, top:315},{left:195, top:380}
 ];
 function createBirds(){
-  let layer=document.getElementById('birdLayer');
-  birdColors.forEach((c,i)=>{
+  birdDefs.forEach((d,i)=>{
     let b=document.createElement('div');
     b.className='bird sitting';
-    b.innerHTML=birdSVG(c)+'<div class="birdTalk"></div>';
+    // birds.jpg - 3 ta pakhi ek chobite, position diye alada kora
+    b.innerHTML='<img class="bImg" src="birds.jpg" style="object-position:'+d.pos+'" alt="'+d.name+'"><div class="birdTalk"></div>';
     let spot=birdSpots[i*2];
     b.dataset.homeLeft=spot.left; b.dataset.homeTop=spot.top;
     b.style.left=spot.left+'px'; b.style.top=spot.top+'px';
